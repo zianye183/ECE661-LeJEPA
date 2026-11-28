@@ -55,6 +55,25 @@ def load_config(method: str, extra_files: list[str] = (), overrides: list[str] =
     return cfg
 
 
+# Settings that may differ between a run and its resumed continuation without changing results.
+RESUME_SAFE_KEYS = ("data.num_workers", "data.root", "train.save_every", "logging")
+
+
+def config_diff(saved: dict, current: dict, prefix: str = "") -> list[str]:
+    """Dotted keys whose values differ between two configs, ignoring RESUME_SAFE_KEYS."""
+    diffs = []
+    for key in sorted(set(saved) | set(current)):
+        dotted = f"{prefix}{key}"
+        if any(dotted == k or dotted.startswith(k + ".") for k in RESUME_SAFE_KEYS):
+            continue
+        a, b = saved.get(key), current.get(key)
+        if isinstance(a, dict) and isinstance(b, dict):
+            diffs += config_diff(a, b, dotted + ".")
+        elif a != b:
+            diffs.append(f"{dotted}: {a!r} -> {b!r}")
+    return diffs
+
+
 def set_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)

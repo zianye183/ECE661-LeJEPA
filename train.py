@@ -27,7 +27,7 @@ from sslbench.data import NUM_CLASSES, eval_datasets, pretrain_loader
 from sslbench.eval import evaluate
 from sslbench.methods import build_method
 from sslbench.optim import build_optimizer
-from sslbench.utils import append_jsonl, load_config, pick_device, set_seed, warmup_cosine, write_json
+from sslbench.utils import append_jsonl, config_diff, load_config, pick_device, set_seed, warmup_cosine, write_json
 
 
 def parse_args(argv=None):
@@ -65,7 +65,6 @@ def main(argv=None) -> dict:
     run_name = Path(cfg["experiment"]) / args.method / dataset / f"s{cfg['seed']}"
     run_dir = Path(args.runs_dir) / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
 
     loader = pretrain_loader(cfg)
     model = build_method(cfg).to(device)
@@ -83,6 +82,9 @@ def main(argv=None) -> dict:
     ckpt_path = run_dir / "last.pt"
     if args.resume and ckpt_path.exists():
         ckpt = torch.load(ckpt_path, map_location=device)
+        diffs = config_diff(ckpt["config"], cfg)
+        if diffs:  # two different runs mapped to the same run dir: never mix them
+            raise SystemExit(f"Refusing to resume {ckpt_path}: its config differs:\n  " + "\n  ".join(diffs))
         model.load_state_dict(ckpt["model"])
         opt.load_state_dict(ckpt["opt"])
         if probe is not None:
@@ -90,6 +92,7 @@ def main(argv=None) -> dict:
         start_epoch, step = ckpt["epoch"] + 1, ckpt["step"]
         elapsed_before = ckpt.get("elapsed_s", 0.0)  # training time from earlier sessions
         print(f"Resumed from epoch {start_epoch}")
+    (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
 
     use_wandb = cfg["logging"]["wandb"]
     if use_wandb:
