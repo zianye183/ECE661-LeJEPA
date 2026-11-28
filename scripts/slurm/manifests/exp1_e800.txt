@@ -1,0 +1,1 @@
+--method lejepa --seed 0 --set experiment=exp1_e800 --set data.dataset=cifar10 --set train.epochs=800
