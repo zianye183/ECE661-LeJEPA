@@ -1,0 +1,3 @@
+--method lejepa --seed 0 --set experiment=exp3_transfer_lam0.02 --set data.dataset=cifar10 --set method.lamb=0.02
+--method lejepa --seed 1 --set experiment=exp3_transfer_lam0.02 --set data.dataset=cifar10 --set method.lamb=0.02
+--method lejepa --seed 2 --set experiment=exp3_transfer_lam0.02 --set data.dataset=cifar10 --set method.lamb=0.02
