@@ -1,0 +1,6 @@
+--method lejepa --seed 0 --set experiment=ablation_lejepa_v2 --set data.dataset=cifar10 --set method.num_views=2
+--method lejepa --seed 1 --set experiment=ablation_lejepa_v2 --set data.dataset=cifar10 --set method.num_views=2
+--method lejepa --seed 2 --set experiment=ablation_lejepa_v2 --set data.dataset=cifar10 --set method.num_views=2
+--method lejepa --seed 0 --set experiment=ablation_lejepa_v2 --set data.dataset=cifar100 --set method.num_views=2
+--method lejepa --seed 1 --set experiment=ablation_lejepa_v2 --set data.dataset=cifar100 --set method.num_views=2
+--method lejepa --seed 2 --set experiment=ablation_lejepa_v2 --set data.dataset=cifar100 --set method.num_views=2
