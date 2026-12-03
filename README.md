@@ -48,6 +48,39 @@ python train.py --method lejepa --set method.lamb=0.2 --set experiment=exp3_lamb
 python scripts/collect_results.py results/
 ```
 
+## Running on the ECE 661 TPU
+
+The trainer supports the course's single-chip TPU session through PyTorch/XLA. On the
+remote TPU VM, install a mutually compatible `torch`, `torchvision`, and `torch_xla`
+stack using the course guide and current PyTorch/XLA instructions, then install this
+project without replacing that framework stack. Check that `/mnt/group` is mounted
+before using it for checkpoints; the VM's local disk is temporary.
+
+Verify TPU discovery from the remote VM (this must report an XLA TPU device):
+
+```bash
+PJRT_DEVICE=TPU python -c 'import torch_xla.core.xla_model as xm; print(xm.get_xla_supported_devices("TPU"))'
+```
+
+Then explicitly select XLA. Replace the path components with your own unique directory
+under `/mnt/group`:
+
+```bash
+PJRT_DEVICE=TPU python train.py --device xla --method lejepa --seed 0 \
+  --set experiment=exp1_repro \
+  --runs-dir /mnt/group/NETID/ECE661-LeJEPA/runs \
+  --results-dir /mnt/group/NETID/ECE661-LeJEPA/results
+```
+
+`--device xla` errors if PyTorch/XLA is missing or no TPU is visible; it will not silently
+continue on CPU. Use `--resume` to continue from the checkpoint at the same run path.
+The LeJEPA TPU path selects this repository's local SIGReg implementation, which is
+intended to match the official implementation while avoiding upstream backend assumptions.
+The run writes checkpoints and results to the paths above; keep them on the mounted group
+storage and verify a checkpoint can be restored before relying on it. This is a
+single-device path; the trainer does not currently launch distributed work across multiple
+TPU chips.
+
 Every run writes config, per-epoch `metrics.jsonl`, and `last.pt` under
 `runs/<experiment>/<method>/<dataset>/[lambda_<value>/]s<seed>/`, plus final metrics under
 `results/<experiment>/<method>/<dataset>/[lambda_<value>/]s<seed>.json`. The lambda directory

@@ -57,11 +57,20 @@ class SIGReg(nn.Module):
         self.num_slices = num_slices
         self.t_max = t_max
         self.n_points = n_points
-        self.register_buffer("step", torch.zeros((), dtype=torch.long))
+        # Keep the RNG counter on the host. Reading a device scalar with .item()
+        # on every TPU step would force a synchronization.
+        self._step = 0
+
+    def get_extra_state(self):
+        return {"step": self._step}
+
+    def set_extra_state(self, state):
+        self._step = int(state.get("step", 0))
 
     def forward(self, z: torch.Tensor) -> torch.Tensor:
         """z: (..., N, D) -> scalar."""
         with torch.no_grad():
-            a = random_directions(z.size(-1), self.num_slices, int(self.step.item()), z.device)
-            self.step.add_(1)
+            random_device = "cpu" if z.device.type == "xla" else z.device
+            a = random_directions(z.size(-1), self.num_slices, self._step, random_device).to(z.device)
+            self._step += 1
         return epps_pulley(z @ a, self.t_max, self.n_points).mean()

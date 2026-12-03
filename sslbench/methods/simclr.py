@@ -33,4 +33,4 @@ class SimCLR(SSLMethod):
         z = self.projector(emb)
         with torch.autocast(device_type=views.device.type, enabled=False):
             loss = nt_xent(z[:n].float(), z[n:].float(), self.temperature)
-        return loss, {"loss": loss.item()}, emb[:n].detach()
+        return loss, {"loss": loss.detach()}, emb[:n].detach()

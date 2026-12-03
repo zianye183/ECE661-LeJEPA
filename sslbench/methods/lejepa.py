@@ -53,5 +53,5 @@ class LeJEPA(SSLMethod):
         # SIGReg uses cos/sin of projections: compute the loss in fp32.
         with torch.autocast(device_type=views.device.type, enabled=False):
             loss, pred, sig = lejepa_loss(proj.float(), self.sigreg, self.lamb)
-        logs = {"loss": loss.item(), "pred": pred.item(), "sigreg": sig.item()}
+        logs = {"loss": loss.detach(), "pred": pred.detach(), "sigreg": sig.detach()}
         return loss, logs, emb.reshape(n, v, -1)[:, 0].detach()

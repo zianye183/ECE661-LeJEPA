@@ -8,18 +8,19 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
 from .data import class_balanced_indices
+from .utils import device_loader, optimizer_step
 
 
 @torch.no_grad()
 def extract_features(model: nn.Module, ds: Dataset, device, batch_size: int = 512, num_workers: int = 4):
     """Run model.embed over a dataset. Returns (features[N, F] float32 on CPU, labels[N])."""
     model.eval()
-    loader = DataLoader(ds, batch_size=batch_size, num_workers=num_workers)
+    loader = device_loader(DataLoader(ds, batch_size=batch_size, num_workers=num_workers), device)
     feats, labels = [], []
     for x, y in loader:
-        feats.append(model.embed(x.to(device, non_blocking=True)).float().cpu())
+        feats.append(model.embed(x.to(device, non_blocking=True)).float())
         labels.append(torch.as_tensor(y))
-    return torch.cat(feats), torch.cat(labels)
+    return torch.cat(feats).cpu(), torch.cat(labels).cpu()
 
 
 def knn_accuracy(train_f, train_y, test_f, test_y, num_classes: int, k: int = 20, temperature: float = 0.07,
@@ -55,7 +56,7 @@ def linear_probe(train_f, train_y, test_f, test_y, num_classes: int, epochs: int
             loss = F.cross_entropy(clf(xtr[idx]), ytr[idx])
             opt.zero_grad()
             loss.backward()
-            opt.step()
+            optimizer_step(opt, torch.device(device))
             sched.step()
     with torch.no_grad():
         return (clf(xte).argmax(1) == yte).float().mean().item()

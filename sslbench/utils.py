@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import os
 import random
 from pathlib import Path
 from typing import Any
@@ -62,12 +63,58 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
-def pick_device() -> torch.device:
+def pick_device(requested: str = "auto") -> torch.device:
+    """Select a device; XLA is opt-in so a TPU request can never fall back silently."""
+    if requested == "xla":
+        try:
+            import torch_xla.core.xla_model as xm
+        except ImportError as exc:
+            raise RuntimeError(
+                "TPU execution requires a compatible PyTorch/XLA installation. "
+                "Install the course-supported TPU environment and retry."
+            ) from exc
+        if os.environ.get("PJRT_DEVICE", "TPU").upper() != "TPU":
+            raise RuntimeError("--device xla requires PJRT_DEVICE=TPU.")
+        devices = xm.get_xla_supported_devices("TPU")
+        if not devices:
+            raise RuntimeError("PyTorch/XLA found no TPU devices; refusing to run on CPU.")
+        return xm.xla_device()
+    if requested not in ("auto", "cpu", "cuda", "mps"):
+        raise ValueError(f"Unknown device {requested!r}; choose auto, cpu, cuda, mps, or xla.")
+    if requested == "cpu":
+        return torch.device("cpu")
+    if requested == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA was requested but no CUDA device is available.")
+        return torch.device("cuda")
+    if requested == "mps":
+        if not torch.backends.mps.is_available():
+            raise RuntimeError("MPS was requested but no MPS device is available.")
+        return torch.device("mps")
     if torch.cuda.is_available():
         return torch.device("cuda")
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
+
+
+def optimizer_step(optimizer: torch.optim.Optimizer, device: torch.device) -> None:
+    """Take an optimizer step, using the XLA runtime's step boundary when needed."""
+    if device.type == "xla":
+        import torch_xla.core.xla_model as xm
+
+        xm.optimizer_step(optimizer)
+    else:
+        optimizer.step()
+
+
+def device_loader(loader, device: torch.device):
+    """Prefetch batches onto XLA; leave other device loaders unchanged."""
+    if device.type == "xla":
+        from torch_xla.distributed.parallel_loader import MpDeviceLoader
+
+        return MpDeviceLoader(loader, device)
+    return loader
 
 
 def warmup_cosine(step: int, warmup_steps: int, total_steps: int) -> float:

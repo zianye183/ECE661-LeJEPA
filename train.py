@@ -26,7 +26,16 @@ from torch import nn
 from sslbench.data import NUM_CLASSES, eval_datasets, pretrain_loader
 from sslbench.eval import evaluate
 from sslbench.methods import build_method
-from sslbench.utils import append_jsonl, load_config, pick_device, set_seed, warmup_cosine, write_json
+from sslbench.utils import (
+    append_jsonl,
+    device_loader,
+    load_config,
+    optimizer_step,
+    pick_device,
+    set_seed,
+    warmup_cosine,
+    write_json,
+)
 
 
 def parse_args(argv=None):
@@ -35,6 +44,8 @@ def parse_args(argv=None):
     p.add_argument("--config", action="append", default=[], help="extra YAML merged on top (repeatable)")
     p.add_argument("--set", dest="overrides", action="append", default=[], help="key.sub=value override")
     p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--device", choices=["auto", "cpu", "cuda", "mps", "xla"], default="auto",
+                   help="training device; use xla on the course TPU VM")
     p.add_argument("--runs-dir", default="runs", help="checkpoints and logs (put on Google Drive in Colab)")
     p.add_argument("--results-dir", default="results", help="final metric JSONs")
     p.add_argument("--resume", action="store_true", help="continue from last.pt in the run dir")
@@ -56,7 +67,11 @@ def main(argv=None) -> dict:
     overrides = args.overrides + ([f"seed={args.seed}"] if args.seed is not None else [])
     cfg = load_config(args.method, args.config, overrides)
     set_seed(cfg["seed"])
-    device = pick_device()
+    device = pick_device(args.device)
+    if device.type == "xla" and args.method == "lejepa":
+        # The local implementation mirrors the official SIGReg and avoids backend-
+        # specific assumptions in the upstream package on PyTorch/XLA.
+        cfg["method"]["sigreg_impl"] = "local"
     dataset = cfg["data"]["dataset"]
     num_classes = NUM_CLASSES[dataset]
     run_parts = [Path(cfg["experiment"]), Path(args.method), Path(dataset)]
@@ -68,7 +83,7 @@ def main(argv=None) -> dict:
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
 
-    loader = pretrain_loader(cfg)
+    loader = device_loader(pretrain_loader(cfg), device)
     model = build_method(cfg).to(device)
     # Online probe: trained on detached features, never affects the backbone. Monitoring only.
     probe = nn.Linear(model.feat_dim, num_classes).to(device) if cfg["train"]["online_probe"] else None
@@ -83,11 +98,12 @@ def main(argv=None) -> dict:
     epochs = cfg["train"]["epochs"]
     total_steps = epochs * len(loader)
     warmup_steps = cfg["train"]["warmup_epochs"] * len(loader)
-    use_amp = cfg["train"]["amp"] and device.type == "cuda"
+    use_amp = cfg["train"]["amp"] and device.type in ("cuda", "xla")
+    amp_device_type = device.type if use_amp else "cuda"
     start_epoch, step = 0, 0
     ckpt_path = run_dir / "last.pt"
     if args.resume and ckpt_path.exists():
-        ckpt = torch.load(ckpt_path, map_location=device)
+        ckpt = torch.load(ckpt_path, map_location="cpu" if device.type == "xla" else device)
         model.load_state_dict(ckpt["model"])
         opt.load_state_dict(ckpt["opt"])
         if probe is not None:
@@ -105,29 +121,30 @@ def main(argv=None) -> dict:
     record: dict = {}
     for epoch in range(start_epoch, epochs):
         model.train()
-        sums: dict[str, float] = {}
+        sums: dict[str, torch.Tensor] = {}
         for views, y in loader:
             mult = warmup_cosine(step, warmup_steps, total_steps)
             for group, lr in zip(opt.param_groups, base_lrs):
                 group["lr"] = lr * mult
             views, y = views.to(device, non_blocking=True), y.to(device, non_blocking=True)
-            with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_amp):
+            with torch.autocast(device_type=amp_device_type, dtype=torch.bfloat16, enabled=use_amp):
                 loss, logs, feats = model(views)
                 if probe is not None:
                     logits = probe(feats)
                     probe_loss = F.cross_entropy(logits.float(), y)
-                    logs["probe_loss"] = probe_loss.item()
-                    logs["probe_acc"] = (logits.argmax(1) == y).float().mean().item()
+                    logs["probe_loss"] = probe_loss.detach()
+                    logs["probe_acc"] = (logits.argmax(1) == y).float().mean().detach()
                     loss = loss + probe_loss
             opt.zero_grad(set_to_none=True)
             loss.backward()
-            opt.step()
+            optimizer_step(opt, device)
             step += 1
             for key, val in logs.items():
-                sums[key] = sums.get(key, 0.0) + val
+                value = val.detach() if isinstance(val, torch.Tensor) else torch.tensor(val, device=device)
+                sums[key] = sums[key] + value if key in sums else value
+        epoch_metrics = {k: float((v / len(loader)).cpu()) for k, v in sums.items()}
         record = {"epoch": epoch, "step": step, "lr": opt.param_groups[0]["lr"],
-                  "time_s": round(time.time() - t0, 1),
-                  **{k: v / len(loader) for k, v in sums.items()}}
+                  "time_s": round(time.time() - t0, 1), **epoch_metrics}
         if device.type == "cuda":
             record["peak_mem_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
         append_jsonl(run_dir / "metrics.jsonl", record)
@@ -135,9 +152,15 @@ def main(argv=None) -> dict:
         if use_wandb:
             wandb.log({f"train/{k}": v for k, v in record.items()})
         if (epoch + 1) % cfg["train"]["save_every"] == 0 or epoch + 1 == epochs:
-            torch.save({"model": model.state_dict(), "opt": opt.state_dict(),
-                        "probe": probe.state_dict() if probe is not None else None,
-                        "epoch": epoch, "step": step, "config": cfg}, ckpt_path)
+            checkpoint = {"model": model.state_dict(), "opt": opt.state_dict(),
+                          "probe": probe.state_dict() if probe is not None else None,
+                          "epoch": epoch, "step": step, "config": cfg}
+            if device.type == "xla":
+                import torch_xla.core.xla_model as xm
+
+                xm.save(checkpoint, str(ckpt_path))
+            else:
+                torch.save(checkpoint, ckpt_path)
 
     train_time = time.time() - t0
     if args.skip_eval:

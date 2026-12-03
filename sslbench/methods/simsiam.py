@@ -31,5 +31,5 @@ class SimSiam(SSLMethod):
         z1, z2, p1, p2 = z[:n], z[n:], p[:n], p[n:]
         loss = simsiam_loss(p1, p2, z1, z2)
         # Collapse check from the SimSiam paper: std of normalized z per dim ~ 1/sqrt(d) if healthy.
-        z_std = F.normalize(z1.detach().float(), dim=1).std(0).mean().item()
-        return loss, {"loss": loss.item(), "z_std": z_std}, emb[:n].detach()
+        z_std = F.normalize(z1.detach().float(), dim=1).std(0).mean()
+        return loss, {"loss": loss.detach(), "z_std": z_std.detach()}, emb[:n].detach()
