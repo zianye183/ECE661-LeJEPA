@@ -4,7 +4,7 @@ Examples:
   python train.py --method lejepa
   python train.py --method simclr --set data.dataset=cifar100 --seed 1
   python train.py --method lejepa --config configs/smoke.yaml          # quick check
-  python train.py --method lejepa --set method.lamb=0.2 experiment=exp3_lambda
+  python train.py --method lejepa --set method.lamb=0.2 --set experiment=exp3_lambda
   python train.py --method simsiam --runs-dir /content/drive/MyDrive/ece661/runs
 
 Outputs:
@@ -59,7 +59,11 @@ def main(argv=None) -> dict:
     device = pick_device()
     dataset = cfg["data"]["dataset"]
     num_classes = NUM_CLASSES[dataset]
-    run_name = Path(cfg["experiment"]) / args.method / dataset / f"s{cfg['seed']}"
+    run_parts = [Path(cfg["experiment"]), Path(args.method), Path(dataset)]
+    if args.method == "lejepa":
+        # Keep each lambda's checkpoints and logs separate within an experiment.
+        run_parts.append(Path(f"lambda_{float(cfg['method']['lamb']):g}"))
+    run_name = Path(*run_parts) / f"s{cfg['seed']}"
     run_dir = Path(args.runs_dir) / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))

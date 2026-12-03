@@ -48,9 +48,11 @@ python train.py --method lejepa --set method.lamb=0.2 --set experiment=exp3_lamb
 python scripts/collect_results.py results/
 ```
 
-Every run writes `runs/<experiment>/<method>/<dataset>/s<seed>/` (config, per-epoch
-`metrics.jsonl`, `last.pt`) and `results/<experiment>/<method>/<dataset>/s<seed>.json`
-(final metrics). `--resume` continues from `last.pt` after a Colab disconnect.
+Every run writes config, per-epoch `metrics.jsonl`, and `last.pt` under
+`runs/<experiment>/<method>/<dataset>/[lambda_<value>/]s<seed>/`, plus final metrics under
+`results/<experiment>/<method>/<dataset>/[lambda_<value>/]s<seed>.json`. The lambda directory
+is included for LeJEPA runs so different sweep values keep separate checkpoints and logs.
+`--resume` continues from that run's `last.pt` after a Colab disconnect.
 
 ## Colab through VS Code
 

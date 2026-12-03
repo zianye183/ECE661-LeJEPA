@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import torch
 from torch import nn
 
@@ -38,7 +40,9 @@ def lejepa_loss(proj: torch.Tensor, sigreg: nn.Module, lamb: float):
 class LeJEPA(SSLMethod):
     def __init__(self, backbone: nn.Module, feat_dim: int, cfg: dict):
         super().__init__(backbone, feat_dim)
-        self.lamb = cfg["lamb"]
+        self.lamb = float(cfg["lamb"])
+        if not math.isfinite(self.lamb) or not 0.0 <= self.lamb <= 1.0:
+            raise ValueError(f"LeJEPA lambda must be between 0 and 1, got {cfg['lamb']!r}")
         self.projector = mlp([feat_dim, cfg["proj_hidden"], cfg["proj_hidden"], cfg["proj_dim"]])
         self.sigreg = build_sigreg(cfg)
 
