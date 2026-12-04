@@ -153,7 +153,7 @@ and an end-to-end fake-data check. See the
 The subsequent authorized one-chip on-demand attempts also produced no usable
 host. `us-central1-b` reported a TPU-family quota of zero; the other four zones
 reported exhausted capacity. Four requests briefly appeared as running without
-SSH access. The broker reported $0.2421 total usage, and all five attempts are
+SSH access. After reconciliation, the broker reported $0.3321 total usage, and all five attempts are
 closed. The final two reservations were shortened to 3.9 hours to account for
 the earlier reported charges within the $21.60 cap. See the
 [on-demand audit](simsiam-tpu-on-demand-2026-12-04.json). Course infrastructure
