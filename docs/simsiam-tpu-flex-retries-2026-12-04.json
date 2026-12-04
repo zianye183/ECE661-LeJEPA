@@ -30,6 +30,37 @@
           "reported_cost_usd": 0.0
         }
       ]
+    },
+    {
+      "checked_at_utc": "2026-12-04T23:04:31.365276+00:00",
+      "additional_reported_cost_usd": 0.0,
+      "cumulative_task_reported_cost_usd": 0.3321,
+      "active_requests_remaining": 0,
+      "shape": "v6e-1",
+      "provisioning": "FLEX_START",
+      "requested_hours_per_host": 4,
+      "pending_cutoff_seconds": 300,
+      "maximum_concurrency": 2,
+      "outcome": "no_usable_host_within_five_minutes",
+      "training_started": false,
+      "attempts": [
+        {
+          "zone": "us-east5-a",
+          "requested_at_utc": "2026-12-04T22:56:54.151367+00:00",
+          "cancellation_requested_at_utc": "2026-12-04T23:01:58.079390+00:00",
+          "provider_final_state": "ended",
+          "ended_at": "2026-12-04T23:02:56.153172+00:00",
+          "reported_cost_usd": 0.0
+        },
+        {
+          "zone": "us-east5-b",
+          "requested_at_utc": "2026-12-04T22:57:00.485604+00:00",
+          "cancellation_requested_at_utc": "2026-12-04T23:02:03.777827+00:00",
+          "provider_final_state": "ended",
+          "ended_at": "2026-12-04T23:02:56.153172+00:00",
+          "reported_cost_usd": 0.0
+        }
+      ]
     }
   ]
 }
