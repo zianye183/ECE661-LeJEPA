@@ -1,0 +1,113 @@
+# SimSiam SGD tuning on the course TPU
+
+David's initial experiment is a nine-run search on CIFAR-100, seed 0, based on
+`infra/tpu-support` at `e488451077bc20e86f7c3db9f8fb4fdcf057da4e`.
+The earlier SimCLR plan was replaced before any compute was reserved.
+
+## Protocol
+
+| Setting | Values |
+|---|---|
+| Peak learning rate | 0.03, **0.06 (baseline)**, 0.12 |
+| Weight decay | 0.00025, **0.0005 (baseline)**, 0.001 |
+| Optimizer | SGD, momentum 0.9, no Nesterov |
+| Training | 200 epochs, batch 256, 10-epoch warmup then cosine decay |
+| Architecture | CIFAR ResNet-18; existing SimSiam projector and predictor |
+| Views/augmentations | Existing two-view recipe, unchanged |
+| Checkpoints | Every five epochs and at the end of a pilot |
+
+The nine Cartesian combinations vary only LR and weight decay. They explore
+half and twice the baseline values. This is a modest search, not evidence of
+global optimality. No temperature parameter applies to SimSiam.
+
+The shared training defaults and SimSiam method config are not edited. The
+branch's predictor shares the encoder's cosine schedule; this sweep preserves
+that implementation. It does not test the constant-predictor-LR variant.
+
+Do not interpret matched LR times weight decay as equivalent regularization
+under momentum SGD. Batch size, schedule, optimizer state and gradients matter.
+
+## Selection and evaluation
+
+All 50,000 CIFAR-100 training images are used for SSL, without labels entering
+the encoder loss. The existing detached online probe sees training labels for
+monitoring, but is not used to rank candidates or initialize the frozen probe.
+
+For each completed checkpoint, extract unaugmented training features and split
+their indices into 45,000 probe-training and 5,000 validation examples, with
+50 validation examples per class and split seed 661. This is a held-out split
+for supervised probe fitting, not a held-out SSL image split. Standardization
+statistics are fit on the 45,000 probe-training examples only.
+
+Select the highest validation linear top-1 using a fixed 100-epoch CPU probe,
+LR 0.1, batch 1024 and probe seed 0. Validation k-NN and backbone effective rank
+are diagnostics. Rank is needed because projector standard deviation alone
+can miss backbone collapse. The official 10,000-image test set is never loaded
+by the sweep. Ties are broken by candidate ID; a winner is only declared after
+all nine candidates have results. Single-seed differences are preliminary.
+
+After selection, evaluate the baseline and selected checkpoint on the official
+test set using the shared protocol. Decide on repeated seeds and additional
+settings after examining runtime and validation gains. The sweep does not
+automatically launch these extensions or reserve additional compute.
+
+## Parallel execution
+
+TorchTPU supports `TPU_VISIBLE_DEVICES`, set before importing torch. A four-chip
+v6e-4 can run four independent one-chip workers; verify visibility and actual
+concurrent operation on the allocated machine before launching full runs.
+The coordinator uses threads to supervise fresh subprocesses and never imports
+torch. It does not combine batches across chips or change the effective batch.
+
+1. Verify `/mnt/group` is actually mounted and writable; do not use an ordinary
+   directory on the ephemeral VM as persistent storage.
+2. Install the repository and compatible native TorchTPU environment. Save
+   `pip freeze`, hardware details and the git commit with experiment artifacts.
+3. Download CIFAR-100 once before parallel workers start to avoid extraction races.
+4. Run a one-epoch fake-data smoke test, including checkpoint serialization.
+5. Run short pilots with the full 200-epoch schedule; inspect throughput before
+   continuing. A pilot checkpoint resumes the same configuration and schedule.
+
+```bash
+python scripts/sgd_sweep.py plan
+
+python -u scripts/sgd_sweep.py run --device tpu --chips 0,1,2,3 \
+  --output /mnt/group/david/simsiam_sgd_tpu_v1 \
+  --data-root /mnt/group/david/datasets \
+  --max-runs 1 --stop-after-epochs 3
+
+# Once the pilots pass, same command without the pilot limits resumes the sweep.
+python -u scripts/sgd_sweep.py run --device tpu --chips 0,1,2,3 \
+  --output /mnt/group/david/simsiam_sgd_tpu_v1 \
+  --data-root /mnt/group/david/datasets
+
+python scripts/sgd_sweep.py report --output /mnt/group/david/simsiam_sgd_tpu_v1
+```
+
+Checkpoints/configs are isolated by candidate. The immutable manifest rejects
+changed settings in an existing output directory. A coordinator lock prevents
+duplicate concurrent launches. Each candidate has a log and validation JSON;
+worker status files distinguish training, validating, pilot pause and failure.
+Failures halt that worker rather than silently skipping a candidate. Other
+workers may finish their assigned candidates. Inspect failures before resuming.
+
+Training checkpoints are atomically replaced, and resume validates the config,
+restores optimizer/step and CPU random states, and accumulates training time.
+Resume is not guaranteed bitwise identical with persistent data-loader workers
+or TPU random state; interrupted runs must be identified in reported results.
+Save runtime and reservation accounting separately: checkpoint training time
+does not include provisioning, installation, evaluation or lost work after an
+interruption. CPU probes also mean TPU elapsed time includes some idle compute.
+
+## Cost gate and status
+
+At the December 4 account check, the service quoted v6e-4 at $5.40/hour. Four
+hours reserve $21.60. This is a reservation ceiling, not a measured estimate of
+the time needed for all nine runs. Check current credit and quote again before
+starting. No automatic renewals or additional 18-run sweep are authorized.
+
+At preparation time: no TPU session reserved and no measured TPU training
+results. Local tests and the eventual live-run record should accompany results.
+
+References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
+[TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
