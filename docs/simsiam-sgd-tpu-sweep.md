@@ -167,5 +167,50 @@ closure was verified at 23:04 UTC; the task total remains $0.3321. No training
 has started and no allocation requests remain active.
 See the [flex retry log](simsiam-tpu-flex-retries-2026-12-04.json).
 
+### Five-hour availability monitor
+
+David subsequently requested all-zone one-chip flex checks, with at most two
+requests open concurrently, repeated hourly for five hours. The bounded local
+monitor started at **18:16:42 EST on December 4**. It schedules six rounds:
+the immediate check and retries at 19:16, 20:16, 21:16, 22:16 and 23:16 EST.
+The last round can take another 15–25 minutes to finish its zone checks and
+cleanup. These are scheduled checks, not completed allocation results.
+
+Each round tries `us-east5-a`, `us-east5-b`, `us-central1-b`, `europe-west4-a`
+and `southamerica-west1-a`. A host counts as usable only after an SSH check
+succeeds. Requests without usable access are cancelled after five minutes;
+their slots are reused only after the broker confirms a terminal state. If
+two hosts become usable, remaining zone attempts are skipped. If a round finds
+one or two usable hosts, all later hourly rounds are skipped. Kept hosts retain
+their original four-hour reservation; no renewal or on-demand switch occurs.
+The broker quote currently also specifies cleanup after 30 idle minutes.
+
+The monitor checks fresh quotes and cumulative task costs against the existing
+$21.60 cap. Pending and running reservations count at their full quoted amount,
+and other open account sessions count toward the two-request limit. It stops
+new allocations on uncertain API responses, accounting problems or rejected
+quotes, and attempts to clean up its own outstanding requests. API outages can
+prevent confirmed cleanup; such failures are recorded for manual inspection.
+
+Implementation: `scripts/tpu_capacity_watch.py`, with eight no-network tests
+covering timing, concurrency, costs, mode and successful/unsuccessful rounds.
+Together with the existing sweep tests, **16 tests passed** before launch.
+It runs under `caffeinate -i` to prevent idle sleep and sends local macOS
+notifications on SSH success and completion. Keep the Mac powered on, online
+and its lid open. It does not survive a reboot, and missed rounds more than
+five minutes late are skipped instead of being replayed in a burst.
+
+This process tests availability and keeps verified hosts; it does not launch
+training. Native TPU environment setup, a smoke test and a timed pilot remain
+required before the prepared SimSiam sweep can run.
+
+Live local artifacts are under
+`output/simsiam-tpu-sweep-2026-12-04/hourly-flex-20261204T231613Z/`
+in the parent Project workspace. `status.json` records the schedule, attempts,
+cost and active IDs; `events.jsonl` and `monitor.log` record transitions.
+Create an empty `STOP` file in that directory to cancel this monitor's active
+requests and stop future rounds. A shared lock prevents a second monitor from
+running concurrently; never restart into an existing status directory blindly.
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
