@@ -150,5 +150,14 @@ throughput measurement, or CIFAR training ran. The runner passed local tests
 and an end-to-end fake-data check. See the
 [allocation audit](simsiam-tpu-allocation-2026-12-04.json) for the exact scope.
 
+The subsequent authorized one-chip on-demand attempts also produced no usable
+host. `us-central1-b` reported a TPU-family quota of zero; the other four zones
+reported exhausted capacity. Four requests briefly appeared as running without
+SSH access. The broker reported $0.2421 total usage, and all five attempts are
+closed. The final two reservations were shortened to 3.9 hours to account for
+the earlier reported charges within the $21.60 cap. See the
+[on-demand audit](simsiam-tpu-on-demand-2026-12-04.json). Course infrastructure
+quota/capacity must be resolved before native TPU verification or training can run.
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).

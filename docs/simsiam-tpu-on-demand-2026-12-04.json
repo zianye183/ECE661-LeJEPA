@@ -1,0 +1,56 @@
+{
+  "recorded_at_utc": "2026-12-04T21:22:45.424590+00:00",
+  "status": "blocked_no_usable_on_demand_tpu",
+  "on_demand_authorized": true,
+  "shape": "v6e-1",
+  "maximum_concurrent_requests": 2,
+  "pending_cutoff_seconds": 300,
+  "approved_total_cap_usd": 21.6,
+  "reported_compute_cost_usd": 0.3321,
+  "usable_hosts": 0,
+  "active_requests": 0,
+  "training_runs_started": 0,
+  "attempts": [
+    {
+      "zone": "europe-west4-a",
+      "provider_final_state": "failed",
+      "reported_cost_usd": 0.1118,
+      "error": "ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS: Google could not allocate the requested TPU in europe-west4-a within the allocation window. Retry later or choose another allowed zone with --zone.",
+      "requested_hours": 3.9
+    },
+    {
+      "zone": "southamerica-west1-a",
+      "provider_final_state": "failed",
+      "reported_cost_usd": 0.1073,
+      "error": "ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS: Google could not allocate the requested TPU in southamerica-west1-a within the allocation window. Retry later or choose another allowed zone with --zone.",
+      "requested_hours": 3.9
+    },
+    {
+      "zone": "us-central1-b",
+      "provider_final_state": "failed",
+      "reported_cost_usd": 0.0,
+      "error": "QUOTA_EXCEEDED: Quota 'TPUS_PER_TPU_FAMILY' exceeded.  Limit: 0.0 in region us-central1.",
+      "requested_hours": 4.0
+    },
+    {
+      "zone": "us-east5-a",
+      "provider_final_state": "failed",
+      "reported_cost_usd": 0.0587,
+      "error": "ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS: Google could not allocate the requested TPU in us-east5-a within the allocation window. Retry later or choose another allowed zone with --zone.",
+      "requested_hours": 4.0
+    },
+    {
+      "zone": "us-east5-b",
+      "provider_final_state": "failed",
+      "reported_cost_usd": 0.0543,
+      "error": "ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS: Google could not allocate the requested TPU in us-east5-b within the allocation window. Retry later or choose another allowed zone with --zone.",
+      "requested_hours": 4.0
+    }
+  ],
+  "notes": [
+    "The broker briefly reported four requests as running, but none provided an SSH address.",
+    "Remaining reservations were shortened to 3.9 hours after the first failed attempts accrued reported usage, preserving the total cap.",
+    "All attempts are closed. No native TPU checks or CIFAR training ran.",
+    "The SimSiam nine-run SGD sweep and two-host runner remain prepared and locally tested."
+  ]
+}
