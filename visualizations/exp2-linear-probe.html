@@ -1,0 +1,77 @@
+<section id="exp2-linear-probe" data-viz-composition>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart>
+    {
+      "charts": [
+        {
+          "id": "exp2-cifar10-linear-probe",
+          "title": "CIFAR-10",
+          "description": "Experiment 2 linear-probe top-1 accuracy using all labels. Bars show the mean across three seeds; whiskers show plus or minus one sample standard deviation.",
+          "summary": "LeJEPA has the highest mean accuracy on CIFAR-10.",
+          "height": 300,
+          "spec": {
+            "type": "bar",
+            "x": "method",
+            "y": "accuracy",
+            "xLabel": "Method",
+            "yLabel": "Linear-probe top-1 accuracy (100% labels)",
+            "valueFormat": { "style": "percent", "maximumFractionDigits": 1 },
+            "startAtZero": true,
+            "yDomain": [0, 1],
+            "showValues": true,
+            "sortOrder": "original",
+            "uncertainty": {
+              "lower": "lower",
+              "upper": "upper",
+              "style": "bars",
+              "label": "±1 sample SD across 3 seeds"
+            }
+          },
+          "columns": ["method", "accuracy", "lower", "upper"],
+          "rows": [
+            ["LeJEPA", 0.8946999907493591, 0.8943394336509911, 0.8950605478477272],
+            ["SimCLR", 0.8749333222707113, 0.8727877907747246, 0.877078853766698],
+            ["SimSiam", 0.8833666443824768, 0.8803996177691287, 0.8863336709958249]
+          ]
+        },
+        {
+          "id": "exp2-cifar100-linear-probe",
+          "title": "CIFAR-100",
+          "description": "Experiment 2 linear-probe top-1 accuracy using all labels. Bars show the mean across three seeds; whiskers show plus or minus one sample standard deviation.",
+          "summary": "SimSiam has the highest mean accuracy on CIFAR-100.",
+          "height": 300,
+          "spec": {
+            "type": "bar",
+            "x": "method",
+            "y": "accuracy",
+            "xLabel": "Method",
+            "yLabel": "Linear-probe top-1 accuracy (100% labels)",
+            "valueFormat": { "style": "percent", "maximumFractionDigits": 1 },
+            "startAtZero": true,
+            "yDomain": [0, 1],
+            "showValues": true,
+            "sortOrder": "original",
+            "uncertainty": {
+              "lower": "lower",
+              "upper": "upper",
+              "style": "bars",
+              "label": "±1 sample SD across 3 seeds"
+            }
+          },
+          "columns": ["method", "accuracy", "lower", "upper"],
+          "rows": [
+            ["LeJEPA", 0.6183333198229471, 0.6156568899555481, 0.6210097496903462],
+            ["SimCLR", 0.6132333278656006, 0.6103448471649846, 0.6161218085662166],
+            ["SimSiam", 0.6270333131154379, 0.6241344690422256, 0.6299321571886501]
+          ]
+        }
+      ]
+    }
+  </script>
+</section>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.8.1/element.js";
+  const root = document.getElementById("exp2-linear-probe");
+  const config = JSON.parse(root.querySelector("[data-viz-chart]").textContent);
+  mountChart(root.querySelector("[data-viz-container]"), config);
+</script>

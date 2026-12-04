@@ -7,6 +7,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from .base import SSLMethod, mlp
+from ..utils import autocast_disabled
 
 
 def nt_xent(z1: torch.Tensor, z2: torch.Tensor, temperature: float) -> torch.Tensor:
@@ -31,6 +32,6 @@ class SimCLR(SSLMethod):
         n = views.size(0)
         emb = self.backbone(views[:, :2].transpose(0, 1).flatten(0, 1))  # view-major: (2N, F)
         z = self.projector(emb)
-        with torch.autocast(device_type=views.device.type, enabled=False):
+        with autocast_disabled(views.device.type):
             loss = nt_xent(z[:n].float(), z[n:].float(), self.temperature)
         return loss, {"loss": loss.detach()}, emb[:n].detach()

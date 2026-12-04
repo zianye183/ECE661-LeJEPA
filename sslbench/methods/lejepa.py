@@ -9,6 +9,7 @@ from torch import nn
 
 from .base import SSLMethod, mlp
 from .sigreg import SIGReg
+from ..utils import autocast_disabled
 
 
 def build_sigreg(cfg: dict) -> nn.Module:
@@ -51,7 +52,7 @@ class LeJEPA(SSLMethod):
         emb = self.backbone(views.flatten(0, 1))  # (N*V, F), image-major
         proj = self.projector(emb).reshape(n, v, -1).transpose(0, 1)  # (V, N, K)
         # SIGReg uses cos/sin of projections: compute the loss in fp32.
-        with torch.autocast(device_type=views.device.type, enabled=False):
+        with autocast_disabled(views.device.type):
             loss, pred, sig = lejepa_loss(proj.float(), self.sigreg, self.lamb)
         logs = {"loss": loss.detach(), "pred": pred.detach(), "sigreg": sig.detach()}
         return loss, logs, emb.reshape(n, v, -1)[:, 0].detach()

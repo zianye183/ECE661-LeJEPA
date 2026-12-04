@@ -51,4 +51,4 @@ Structured on the Heilmeier Catechism (required by the course). The older Claude
 - No EMA teacher, stop-gradient, predictor asymmetry or schedulers.
 - Uses multi-crop: 2 global + local views. Minimum batch size is about 128.
 - Training loss tracks downstream accuracy, so it can be used for label-free model selection.
-- Paper: arXiv 2511.08544. Code: https://github.com/rbalestr-lab/lejepa
+- Paper: arXiv 2511.08544. Code: https://github.com/rbalestr-lab/leje

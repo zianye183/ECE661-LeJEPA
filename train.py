@@ -28,6 +28,7 @@ from sslbench.eval import evaluate
 from sslbench.methods import build_method
 from sslbench.utils import (
     append_jsonl,
+    autocast_available,
     device_loader,
     load_config,
     optimizer_step,
@@ -44,8 +45,8 @@ def parse_args(argv=None):
     p.add_argument("--config", action="append", default=[], help="extra YAML merged on top (repeatable)")
     p.add_argument("--set", dest="overrides", action="append", default=[], help="key.sub=value override")
     p.add_argument("--seed", type=int, default=None)
-    p.add_argument("--device", choices=["auto", "cpu", "cuda", "mps", "xla"], default="auto",
-                   help="training device; use xla on the course TPU VM")
+    p.add_argument("--device", choices=["auto", "cpu", "cuda", "mps", "tpu", "xla"], default="auto",
+                   help="training device; use tpu for TorchTPU or xla for PyTorch/XLA")
     p.add_argument("--runs-dir", default="runs", help="checkpoints and logs (put on Google Drive in Colab)")
     p.add_argument("--results-dir", default="results", help="final metric JSONs")
     p.add_argument("--resume", action="store_true", help="continue from last.pt in the run dir")
@@ -68,9 +69,9 @@ def main(argv=None) -> dict:
     cfg = load_config(args.method, args.config, overrides)
     set_seed(cfg["seed"])
     device = pick_device(args.device)
-    if device.type == "xla" and args.method == "lejepa":
-        # The local implementation mirrors the official SIGReg and avoids backend-
-        # specific assumptions in the upstream package on PyTorch/XLA.
+    if device.type in ("xla", "tpu") and args.method == "lejepa":
+        # The local implementation mirrors official SIGReg without backend-specific
+        # assumptions from the upstream package.
         cfg["method"]["sigreg_impl"] = "local"
     dataset = cfg["data"]["dataset"]
     num_classes = NUM_CLASSES[dataset]
@@ -98,12 +99,13 @@ def main(argv=None) -> dict:
     epochs = cfg["train"]["epochs"]
     total_steps = epochs * len(loader)
     warmup_steps = cfg["train"]["warmup_epochs"] * len(loader)
-    use_amp = cfg["train"]["amp"] and device.type in ("cuda", "xla")
+    use_amp = cfg["train"]["amp"] and device.type in ("cuda", "xla", "tpu") \
+        and autocast_available(device.type)
     amp_device_type = device.type if use_amp else "cuda"
     start_epoch, step = 0, 0
     ckpt_path = run_dir / "last.pt"
     if args.resume and ckpt_path.exists():
-        ckpt = torch.load(ckpt_path, map_location="cpu" if device.type == "xla" else device)
+        ckpt = torch.load(ckpt_path, map_location="cpu" if device.type in ("xla", "tpu") else device)
         model.load_state_dict(ckpt["model"])
         opt.load_state_dict(ckpt["opt"])
         if probe is not None:
@@ -159,6 +161,8 @@ def main(argv=None) -> dict:
                 import torch_xla.core.xla_model as xm
 
                 xm.save(checkpoint, str(ckpt_path))
+            elif device.type == "tpu":
+                torch.save(_to_cpu(checkpoint), ckpt_path)
             else:
                 torch.save(checkpoint, ckpt_path)
 
@@ -179,6 +183,19 @@ def main(argv=None) -> dict:
         wandb.log({f"eval/{k}": v for k, v in metrics.items()})
         wandb.finish()
     return result
+
+
+def _to_cpu(value):
+    """Copy nested checkpoint tensors to CPU for portable serialization."""
+    if isinstance(value, torch.Tensor):
+        return value.detach().cpu()
+    if isinstance(value, dict):
+        return {key: _to_cpu(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_to_cpu(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_to_cpu(item) for item in value)
+    return value
 
 
 if __name__ == "__main__":

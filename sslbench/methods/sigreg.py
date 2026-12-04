@@ -70,7 +70,7 @@ class SIGReg(nn.Module):
     def forward(self, z: torch.Tensor) -> torch.Tensor:
         """z: (..., N, D) -> scalar."""
         with torch.no_grad():
-            random_device = "cpu" if z.device.type == "xla" else z.device
+            random_device = "cpu" if z.device.type in ("xla", "tpu") else z.device
             a = random_directions(z.size(-1), self.num_slices, self._step, random_device).to(z.device)
             self._step += 1
         return epps_pulley(z @ a, self.t_max, self.n_points).mean()

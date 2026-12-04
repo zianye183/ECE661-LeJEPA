@@ -1,0 +1,84 @@
+{
+  "method": "simsiam",
+  "dataset": "cifar10",
+  "seed": 2,
+  "experiment": "exp2",
+  "epochs": 200,
+  "train_time_s": 2023.1,
+  "device": "cuda",
+  "final_train_loss": -0.9255216717720032,
+  "final_train_z_std": 0.021812327206134796,
+  "final_train_probe_loss": 1.0570727586746216,
+  "final_train_probe_acc": 0.8172476291656494,
+  "final_train_peak_mem_gb": 1.59,
+  "knn_top1": 0.8753,
+  "effective_rank": 326.0648954048433,
+  "linear_top1_1pct": 0.8043999671936035,
+  "linear_top1_10pct": 0.8553999662399292,
+  "linear_top1_100pct": 0.8799999952316284,
+  "config": {
+    "experiment": "exp2",
+    "seed": 2,
+    "data": {
+      "dataset": "cifar10",
+      "root": "./data",
+      "fraction": 1.0,
+      "num_workers": 4,
+      "augment": {
+        "crop_scale": [
+          0.2,
+          1.0
+        ],
+        "color_jitter": [
+          0.4,
+          0.4,
+          0.4,
+          0.1
+        ],
+        "color_jitter_p": 0.8,
+        "grayscale_p": 0.2
+      }
+    },
+    "backbone": {
+      "name": "resnet18_cifar"
+    },
+    "train": {
+      "epochs": 200,
+      "batch_size": 256,
+      "warmup_epochs": 10,
+      "amp": true,
+      "online_probe": true,
+      "save_every": 20
+    },
+    "eval": {
+      "knn_k": 20,
+      "knn_temperature": 0.07,
+      "linear_epochs": 100,
+      "linear_lr": 0.1,
+      "linear_batch_size": 1024,
+      "label_fractions": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "label_subset_seed": 0
+    },
+    "logging": {
+      "wandb": false,
+      "wandb_project": "ece661-lejepa"
+    },
+    "method": {
+      "name": "simsiam",
+      "num_views": 2,
+      "proj_dim": 2048,
+      "proj_hidden": 2048,
+      "pred_hidden": 512
+    },
+    "optim": {
+      "name": "sgd",
+      "lr": 0.06,
+      "momentum": 0.9,
+      "weight_decay": 0.0005
+    }
+  }
+}

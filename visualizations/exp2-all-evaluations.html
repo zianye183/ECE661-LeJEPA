@@ -1,0 +1,73 @@
+<section id="exp2-all-evaluations" data-viz-composition>
+  <h1>Experiment 2 results</h1>
+  <p>Mean ± sample SD across 3 seeds. Accuracy values are top-1 percentages.</p>
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <caption>Matched comparison: 3 methods × 2 datasets × 3 seeds (18 runs)</caption>
+      <thead>
+        <tr>
+          <th rowspan="3" scope="col">Method</th>
+          <th colspan="5" scope="colgroup">CIFAR-10</th>
+          <th colspan="5" scope="colgroup">CIFAR-100</th>
+        </tr>
+        <tr>
+          <th colspan="3" scope="colgroup">Linear probe</th>
+          <th rowspan="2" scope="col">k-NN</th>
+          <th rowspan="2" scope="col">Effective rank</th>
+          <th colspan="3" scope="colgroup">Linear probe</th>
+          <th rowspan="2" scope="col">k-NN</th>
+          <th rowspan="2" scope="col">Effective rank</th>
+        </tr>
+        <tr>
+          <th scope="col">100% labels</th>
+          <th scope="col">10% labels</th>
+          <th scope="col">1% labels</th>
+          <th scope="col">100% labels</th>
+          <th scope="col">10% labels</th>
+          <th scope="col">1% labels</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">LeJEPA</th>
+          <td>89.47 ± 0.04</td>
+          <td>86.89 ± 0.07</td>
+          <td>83.53 ± 0.22</td>
+          <td>89.81 ± 0.24</td>
+          <td>387.9 ± 1.0</td>
+          <td>61.83 ± 0.27</td>
+          <td>55.16 ± 0.15</td>
+          <td>43.03 ± 0.31</td>
+          <td>62.09 ± 0.20</td>
+          <td>400.0 ± 0.6</td>
+        </tr>
+        <tr>
+          <th scope="row">SimCLR</th>
+          <td>87.49 ± 0.21</td>
+          <td>84.60 ± 0.41</td>
+          <td>79.96 ± 0.09</td>
+          <td>86.98 ± 0.17</td>
+          <td>355.1 ± 0.9</td>
+          <td>61.32 ± 0.29</td>
+          <td>51.62 ± 0.13</td>
+          <td>36.59 ± 0.41</td>
+          <td>58.75 ± 0.22</td>
+          <td>359.2 ± 1.0</td>
+        </tr>
+        <tr>
+          <th scope="row">SimSiam</th>
+          <td>88.34 ± 0.30</td>
+          <td>85.56 ± 0.02</td>
+          <td>80.85 ± 0.49</td>
+          <td>87.46 ± 0.13</td>
+          <td>326.4 ± 1.2</td>
+          <td>62.70 ± 0.29</td>
+          <td>53.20 ± 0.27</td>
+          <td>36.82 ± 0.86</td>
+          <td>59.59 ± 0.15</td>
+          <td>346.9 ± 1.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

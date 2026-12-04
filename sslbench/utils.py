@@ -7,6 +7,7 @@ import json
 import math
 import os
 import random
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
 
@@ -64,7 +65,22 @@ def set_seed(seed: int) -> None:
 
 
 def pick_device(requested: str = "auto") -> torch.device:
-    """Select a device; XLA is opt-in so a TPU request can never fall back silently."""
+    """Select a device; TPU backends are opt-in and never fall back silently."""
+    if requested == "tpu":
+        try:
+            import torch_tpu  # noqa: F401 - registers the native TPU device backend
+        except ImportError as exc:
+            raise RuntimeError(
+                "Native TPU execution requires torch_tpu. Install the course-compatible "
+                "TorchTPU environment and retry."
+            ) from exc
+        device = torch.device("tpu")
+        try:
+            # Force backend initialization here so an absent TPU fails before training.
+            torch.ones((), device=device).cpu()
+        except Exception as exc:
+            raise RuntimeError("TorchTPU is installed, but no TPU device is usable.") from exc
+        return device
     if requested == "xla":
         try:
             import torch_xla.core.xla_model as xm
@@ -80,7 +96,7 @@ def pick_device(requested: str = "auto") -> torch.device:
             raise RuntimeError("PyTorch/XLA found no TPU devices; refusing to run on CPU.")
         return xm.xla_device()
     if requested not in ("auto", "cpu", "cuda", "mps"):
-        raise ValueError(f"Unknown device {requested!r}; choose auto, cpu, cuda, mps, or xla.")
+        raise ValueError(f"Unknown device {requested!r}; choose auto, cpu, cuda, mps, tpu, or xla.")
     if requested == "cpu":
         return torch.device("cpu")
     if requested == "cuda":
@@ -106,6 +122,21 @@ def optimizer_step(optimizer: torch.optim.Optimizer, device: torch.device) -> No
         xm.optimizer_step(optimizer)
     else:
         optimizer.step()
+
+
+def autocast_available(device_type: str) -> bool:
+    """Whether this PyTorch build/backend supports autocast for a device type."""
+    try:
+        return torch.amp.autocast_mode.is_autocast_available(device_type)
+    except (AttributeError, RuntimeError):
+        return device_type in ("cpu", "cuda")
+
+
+def autocast_disabled(device_type: str):
+    """Disable autocast only when the backend implements the autocast API."""
+    if autocast_available(device_type):
+        return torch.autocast(device_type=device_type, enabled=False)
+    return nullcontext()
 
 
 def device_loader(loader, device: torch.device):
