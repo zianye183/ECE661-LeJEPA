@@ -134,12 +134,15 @@ interruption. CPU probes also mean TPU elapsed time includes some idle compute.
 At the December 4 account check, the service quoted v6e-4 at $5.40/hour. Four
 hours reserve $21.60. This is a reservation ceiling, not a measured estimate of
 the time needed for all nine runs. Check current credit and quote again before
-starting. No automatic renewals or larger sweeps are authorized. Allocation is
-flex-only: do not use on-demand unless David explicitly changes that instruction.
+starting. No automatic renewals or larger sweeps are authorized. David initially
+required flex-only allocation, then explicitly authorized trying on-demand after
+the flex attempts below. The live on-demand quote was $2.70 per chip-hour:
+two one-chip machines for four hours each reserve the existing $21.60 total cap.
+Keep at most two machines and preserve the five-minute pending-request cutoff.
 On a zero-cost capacity failure, try each permitted zone once before reporting
 that allocation is blocked. The cap applies across attempts, not per retry.
 
-December 4 outcome: no TPU was allocated. All five four-chip attempts failed
+Initial December 4 flex-only outcome: no TPU was allocated. All five four-chip attempts failed
 for capacity; three one-chip attempts failed, and the final two pending
 one-chip attempts were cancelled at the requested five-minute cutoff. Reported
 compute usage was $0.00 and no requests remain active. No native TPU smoke test,
