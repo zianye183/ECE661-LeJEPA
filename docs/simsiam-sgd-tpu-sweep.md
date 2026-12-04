@@ -90,6 +90,9 @@ After four-chip capacity failed in all five allowed zones, David authorized
 trying one-chip flex machines in up to two zones concurrently and keeping both
 if successful. Four hours on two v6e-1 machines reserve $10.80 total at the
 quoted rate. The overall spending cap remains $21.60, with no automatic renewal.
+For subsequent allocations, David shortened the pending-request limit to five
+minutes: cancel a request still pending at that point and try the next allowed
+zone. Keep ready machines, with at most two requests/machines open concurrently.
 
 Use a separate output directory per machine and the same data path and spec:
 
@@ -136,8 +139,13 @@ flex-only: do not use on-demand unless David explicitly changes that instruction
 On a zero-cost capacity failure, try each permitted zone once before reporting
 that allocation is blocked. The cap applies across attempts, not per retry.
 
-At preparation time: no TPU session reserved and no measured TPU training
-results. Local tests and the eventual live-run record should accompany results.
+December 4 outcome: no TPU was allocated. All five four-chip attempts failed
+for capacity; three one-chip attempts failed, and the final two pending
+one-chip attempts were cancelled at the requested five-minute cutoff. Reported
+compute usage was $0.00 and no requests remain active. No native TPU smoke test,
+throughput measurement, or CIFAR training ran. The runner passed local tests
+and an end-to-end fake-data check. See the
+[allocation audit](simsiam-tpu-allocation-2026-12-04.json) for the exact scope.
 
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).

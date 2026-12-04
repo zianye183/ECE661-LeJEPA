@@ -1,0 +1,125 @@
+{
+  "recorded_at_utc": "2026-12-04T21:13:29.657540+00:00",
+  "status": "blocked_no_tpu_allocated",
+  "training_runs_started": 0,
+  "training_runs_completed": 0,
+  "on_demand_used": false,
+  "requests_still_active": 0,
+  "reported_compute_cost_usd": 0.0,
+  "approved_total_cap_usd": 21.6,
+  "latest_pending_cutoff_seconds": 300,
+  "attempts": [
+    {
+      "zone": "europe-west4-a",
+      "shape": "ct6e-standard-1t",
+      "provider_final_state": "ended",
+      "outcome": "cancelled_at_five_minute_cutoff",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T21:10:56.129357+00:00"
+    },
+    {
+      "zone": "southamerica-west1-a",
+      "shape": "ct6e-standard-1t",
+      "provider_final_state": "failed",
+      "outcome": "cancelled_at_five_minute_cutoff",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T21:10:56.129357+00:00"
+    },
+    {
+      "zone": "us-central1-b",
+      "shape": "ct6e-standard-1t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": null
+    },
+    {
+      "zone": "us-east5-a",
+      "shape": "ct6e-standard-1t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T21:01:56.127543+00:00"
+    },
+    {
+      "zone": "us-east5-b",
+      "shape": "ct6e-standard-1t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T21:01:56.127543+00:00"
+    },
+    {
+      "zone": "europe-west4-a",
+      "shape": "ct6e-standard-4t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T20:15:56.117695+00:00"
+    },
+    {
+      "zone": "southamerica-west1-a",
+      "shape": "ct6e-standard-4t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T20:49:56.124958+00:00"
+    },
+    {
+      "zone": "us-central1-b",
+      "shape": "ct6e-standard-4t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": null
+    },
+    {
+      "zone": "us-east5-a",
+      "shape": "ct6e-standard-4t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T20:39:56.122682+00:00"
+    },
+    {
+      "zone": "us-east5-b",
+      "shape": "ct6e-standard-4t",
+      "provider_final_state": "failed",
+      "outcome": "provider_capacity_failure",
+      "reported_cost_usd": 0.0,
+      "ended_at": "2026-12-04T20:28:56.120378+00:00"
+    }
+  ],
+  "prepared_sweep": {
+    "method": "simsiam",
+    "optimizer": "sgd",
+    "dataset": "cifar100",
+    "seed": 0,
+    "epochs": 200,
+    "warmup_epochs": 10,
+    "batch_size": 256,
+    "learning_rates": [
+      0.03,
+      0.06,
+      0.12
+    ],
+    "weight_decays": [
+      0.00025,
+      0.0005,
+      0.001
+    ],
+    "runs": 9,
+    "selection": "fixed train-only validation linear probe",
+    "code_commit": "c8f71af"
+  },
+  "local_validation": [
+    "24-test full suite passed before report/sharding extensions",
+    "latest 8-test sweep suite passed including two-host partition and merge",
+    "one-epoch fake-data end-to-end runner smoke passed"
+  ],
+  "limitations": [
+    "No native TPU smoke test or throughput measurement could run.",
+    "No CIFAR training or hyperparameter accuracy results were produced.",
+    "The final two one-chip requests were stopped after five minutes; this does not prove they would have failed after ten."
+  ]
+}
