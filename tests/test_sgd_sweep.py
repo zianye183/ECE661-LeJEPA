@@ -90,6 +90,25 @@ def test_ranked_gain_uses_same_sweep_baseline(tmp_path):
     assert result['ranking'][0]['weight_decay'] == 0.00025
 
 
+def test_two_hosts_cover_grid_once_and_merge_correctly(tmp_path):
+    rows = sweep.candidates(spec())
+    parts = [sweep.shard_rows(rows, i, 2) for i in range(2)]
+    ids = [r['id'] for part in parts for r in part]
+    assert len(ids) == len(set(ids)) == 9
+    assert set(ids) == {r['id'] for r in rows}
+    for i in range(2):
+        output = tmp_path / str(i)
+        local_rows = sweep.candidates(spec())
+        sweep.prepare(argparse.Namespace(output=str(output), data_root='/same/data'), local_rows, spec())
+        for row in sweep.shard_rows(local_rows, i, 2):
+            sweep.atomic_json(output / 'validation' / (row['id'] + '.json'), {
+                'candidate': row['id'], 'config_sha256': sweep.digest(row['config']),
+                'validation_linear_top1': 0.6})
+    assert not sweep.report(tmp_path / '0')['complete']
+    combined = sweep.report(tmp_path / '0', [tmp_path / '1'])
+    assert combined['complete'] and combined['completed'] == 9
+
+
 class TinyMethod(torch.nn.Module):
     feat_dim = 4
     def __init__(self):

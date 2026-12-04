@@ -34,6 +34,12 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def shard_rows(rows, index, count):
+    if count < 1 or not 0 <= index < count:
+        raise ValueError('shard-index must be in [0, shards)')
+    return rows[index::count]
+
+
 def atomic_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -197,10 +203,15 @@ def worker(args, rows, out, index, count, chip):
     atomic_json(out / f'worker_{index}_status.json', {'state': 'finished', 'new_completed': completed})
 
 
-def report(out):
+def report(out, merge_from=()):
     path = Path(out)
     manifest = json.loads((path / 'manifest.json').read_text())
-    rows = [json.loads(p.read_text()) for p in (path / 'validation').glob('*.json')]
+    sources = [path, *(Path(p) for p in merge_from)]
+    rows = []
+    for source in sources:
+        if json.loads((source / 'manifest.json').read_text()) != manifest:
+            raise ValueError('Cannot combine results from different sweep manifests')
+        rows.extend(json.loads(p.read_text()) for p in (source / 'validation').glob('*.json'))
     expected = {r['id']: r for r in manifest['candidates']}
     if len({r['candidate'] for r in rows}) != len(rows):
         raise ValueError('Duplicate candidate results cannot be ranked')
@@ -212,6 +223,7 @@ def report(out):
     baseline = next((r['validation_linear_top1'] for r in rows if r['candidate'] == baseline_id), None)
     summary = {'planned': len(expected), 'completed': len(rows),
                'complete': len(rows) == len(expected),
+               'result_sources': [str(p) for p in sources],
                'baseline_candidate': baseline_id, 'baseline_validation_linear_top1': baseline,
                'ranking': [{'candidate': r['candidate'],
                             'lr': expected[r['candidate']]['config']['optim']['lr'],
@@ -237,6 +249,9 @@ def main(argv=None):
     p.add_argument('--data-root', default='data')
     p.add_argument('--device', default='tpu', choices=['cpu', 'cuda', 'mps', 'tpu', 'xla'])
     p.add_argument('--chips', help='independent TPU device IDs, e.g. 0,1,2,3')
+    p.add_argument('--shard-index', type=int, default=0, help='host index for separate one-chip machines')
+    p.add_argument('--shards', type=int, default=1, help='number of hosts; each must use a separate output directory')
+    p.add_argument('--merge-from', action='append', default=[], help='additional host output directory for report')
     p.add_argument('--max-runs', type=int, help='maximum new runs per chip in this invocation')
     p.add_argument('--stop-after-epochs', type=int, help='pause each chip after a pilot, keeping the full schedule')
     p.add_argument('--config')
@@ -246,7 +261,7 @@ def main(argv=None):
     if args.action == 'validate':
         return validate(args)
     if args.action == 'report':
-        return report(args.output)
+        return report(args.output, args.merge_from)
     spec = yaml.safe_load(Path(args.spec).read_text())
     rows = candidates(spec)
     if args.action == 'plan':
@@ -261,8 +276,9 @@ def main(argv=None):
     with (out / 'sweep.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         prepare(args, rows, spec)
+        selected = shard_rows(rows, args.shard_index, args.shards)
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(chips)) as pool:
-            jobs = [pool.submit(worker, args, rows, out, i, len(chips), chip) for i, chip in enumerate(chips)]
+            jobs = [pool.submit(worker, args, selected, out, i, len(chips), chip) for i, chip in enumerate(chips)]
             for job in concurrent.futures.as_completed(jobs):
                 job.result()
         report(out)

@@ -84,6 +84,33 @@ python -u scripts/sgd_sweep.py run --device tpu --chips 0,1,2,3 \
 python scripts/sgd_sweep.py report --output /mnt/group/david/simsiam_sgd_tpu_v1
 ```
 
+### Two separate one-chip machines
+
+After four-chip capacity failed in all five allowed zones, David authorized
+trying one-chip flex machines in up to two zones concurrently and keeping both
+if successful. Four hours on two v6e-1 machines reserve $10.80 total at the
+quoted rate. The overall spending cap remains $21.60, with no automatic renewal.
+
+Use a separate output directory per machine and the same data path and spec:
+
+```bash
+# Host 0 receives five candidates; host 1 receives four. Set both arguments
+# consistently, substituting 1 and /host1 on the second machine.
+python -u scripts/sgd_sweep.py run --device tpu --chips 0 \
+  --shard-index 0 --shards 2 \
+  --output /mnt/group/david/simsiam_sgd_tpu_v1/host0 \
+  --data-root /mnt/group/david/datasets
+
+# After both hosts finish, combine only matching manifests. No winner is
+# declared from the partial results of either host alone.
+python scripts/sgd_sweep.py report \
+  --output /mnt/group/david/simsiam_sgd_tpu_v1/host0 \
+  --merge-from /mnt/group/david/simsiam_sgd_tpu_v1/host1
+```
+
+The same pilot limits can be added to either host command. The split is fixed
+by candidate index, so two hosts cannot accidentally train the same candidate.
+
 Checkpoints/configs are isolated by candidate. The immutable manifest rejects
 changed settings in an existing output directory. A coordinator lock prevents
 duplicate concurrent launches. Each candidate has a log and validation JSON;
