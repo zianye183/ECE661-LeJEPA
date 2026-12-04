@@ -104,7 +104,10 @@ interruption. CPU probes also mean TPU elapsed time includes some idle compute.
 At the December 4 account check, the service quoted v6e-4 at $5.40/hour. Four
 hours reserve $21.60. This is a reservation ceiling, not a measured estimate of
 the time needed for all nine runs. Check current credit and quote again before
-starting. No automatic renewals or additional 18-run sweep are authorized.
+starting. No automatic renewals or larger sweeps are authorized. Allocation is
+flex-only: do not use on-demand unless David explicitly changes that instruction.
+On a zero-cost capacity failure, try each permitted zone once before reporting
+that allocation is blocked. The cap applies across attempts, not per retry.
 
 At preparation time: no TPU session reserved and no measured TPU training
 results. Local tests and the eventual live-run record should accompany results.

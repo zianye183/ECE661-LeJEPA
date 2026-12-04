@@ -202,13 +202,25 @@ def report(out):
     manifest = json.loads((path / 'manifest.json').read_text())
     rows = [json.loads(p.read_text()) for p in (path / 'validation').glob('*.json')]
     expected = {r['id']: r for r in manifest['candidates']}
+    if len({r['candidate'] for r in rows}) != len(rows):
+        raise ValueError('Duplicate candidate results cannot be ranked')
     for r in rows:
         if r['candidate'] not in expected or r['config_sha256'] != digest(expected[r['candidate']]['config']):
             raise ValueError('Result does not match manifest')
     rows.sort(key=lambda r: (-r['validation_linear_top1'], r['candidate']))
+    baseline_id = manifest['candidates'][0]['id']
+    baseline = next((r['validation_linear_top1'] for r in rows if r['candidate'] == baseline_id), None)
     summary = {'planned': len(expected), 'completed': len(rows),
                'complete': len(rows) == len(expected),
-               'ranking': [{'candidate': r['candidate'], 'validation_linear_top1': r['validation_linear_top1']}
+               'baseline_candidate': baseline_id, 'baseline_validation_linear_top1': baseline,
+               'ranking': [{'candidate': r['candidate'],
+                            'lr': expected[r['candidate']]['config']['optim']['lr'],
+                            'weight_decay': expected[r['candidate']]['config']['optim']['weight_decay'],
+                            'validation_linear_top1': r['validation_linear_top1'],
+                            'gain_vs_baseline_percentage_points':
+                                None if baseline is None else 100 * (r['validation_linear_top1'] - baseline),
+                            'validation_effective_rank': r.get('validation_effective_rank'),
+                            'train_time_s': r.get('train_time_s')}
                            for r in rows]}
     if summary['complete']:
         summary['selected_candidate'] = rows[0]['candidate']

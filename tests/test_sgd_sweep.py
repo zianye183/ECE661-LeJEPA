@@ -72,6 +72,22 @@ def test_partial_results_do_not_declare_winner(tmp_path):
     result = sweep.report(tmp_path)
     assert result['completed'] == 1 and not result['complete']
     assert 'selected_candidate' not in result
+    assert result['ranking'][0]['gain_vs_baseline_percentage_points'] == 0
+
+
+def test_ranked_gain_uses_same_sweep_baseline(tmp_path):
+    args = argparse.Namespace(output=str(tmp_path), data_root='/example/data')
+    rows = sweep.candidates(spec())
+    sweep.prepare(args, rows, spec())
+    for row, accuracy in zip(rows[:2], [0.6, 0.615]):
+        sweep.atomic_json(tmp_path / 'validation' / (row['id'] + '.json'), {
+            'candidate': row['id'], 'config_sha256': sweep.digest(row['config']),
+            'validation_linear_top1': accuracy})
+    result = sweep.report(tmp_path)
+    assert result['ranking'][0]['candidate'] == rows[1]['id']
+    assert result['ranking'][0]['gain_vs_baseline_percentage_points'] == pytest.approx(1.5)
+    assert result['ranking'][0]['lr'] == 0.06
+    assert result['ranking'][0]['weight_decay'] == 0.00025
 
 
 class TinyMethod(torch.nn.Module):
