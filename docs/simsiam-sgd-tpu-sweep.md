@@ -159,5 +159,10 @@ the earlier reported charges within the $21.60 cap. See the
 [on-demand audit](simsiam-tpu-on-demand-2026-12-04.json). Course infrastructure
 quota/capacity must be resolved before native TPU verification or training can run.
 
+A later two-zone flex retry in `us-east5-a` and `us-east5-b` also produced no
+usable host within five minutes. Both pending requests were cancelled and are
+closed, with $0.00 additional reported usage. The task total remains $0.3321.
+See the [flex retry log](simsiam-tpu-flex-retries-2026-12-04.json).
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
