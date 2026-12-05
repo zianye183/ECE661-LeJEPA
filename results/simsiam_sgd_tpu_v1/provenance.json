@@ -80,5 +80,15 @@
       "steps_verified": 39000
     }
   ],
-  "diagnostic_scope": "Three checkpoints, 512 CIFAR training images, CPU float32, saved-statistics versus batch-statistics modes. Diagnostic values are not validation/test scores and are not corrected sweep results."
+  "diagnostic_scope": "Three checkpoints, 512 CIFAR training images, CPU float32, saved-statistics versus batch-statistics modes. Diagnostic values are not validation/test scores and are not corrected sweep results.",
+  "subsequent_recovery_pilot": {
+    "candidate": "lr0.06_wd0.0005",
+    "validation_linear_top1": 0.6150000095367432,
+    "validation_knn_top1": 0.582,
+    "validation_effective_rank": 347.9932112402214,
+    "learned_parameters_bitwise_unchanged": true,
+    "original_checkpoint_preserved": true,
+    "remaining_candidates_not_recalibrated": 8,
+    "result_file": "recalibration_pilot/lr0.06_wd0.0005.json"
+  }
 }

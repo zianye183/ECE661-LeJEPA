@@ -42,9 +42,22 @@ batch statistics produced rank 280.75. The high-LR / low-WD checkpoint similarly
 This supports a saved-statistics evaluation defect, rather than interpreting these raw ranks as proof of training collapse.
 The checks covered three of nine checkpoints; the remaining six were not inspected this way.</p>
 <p>The original smoke tests checked finite outputs, checkpoint saving, and resume. They missed this BatchNorm-state defect.
-No new TPU training, BatchNorm recalibration, or corrected nine-run evaluation has been run during this results review.</p>
-<h2>Next step</h2><p>Validate BatchNorm state updates and checkpoint persistence on the native TPU path. Then test
-training-only BatchNorm recalibration of the existing checkpoints and rerun the fixed frozen evaluation, keeping corrected
+No new TPU training or corrected nine-run evaluation has been run during this results review.</p>
+<h2>Subsequent baseline recovery: no SSL retraining</h2>
+<p>LR 0.06 / WD 0.0005 recovered after one training-only BatchNorm calibration pass.
+Learned parameters remained bitwise unchanged; the original checkpoint was preserved.</p>
+<table><tr><th>Validation metric</th><th>Original TPU evaluation</th><th>Recalibrated CPU evaluation</th></tr>
+<tr><td>Frozen linear top-1</td><td>1.00%</td><td>61.50%</td></tr>
+<tr><td>k-NN top-1</td><td>0.62%</td><td>58.20%</td></tr>
+<tr><td>Effective rank</td><td>1.00</td><td>347.99</td></tr></table>
+<p>Calibration used the 45k fit partition only, without augmentation or labels; frozen evaluation used the same 5k
+held-out partition. Calibration plus evaluation took 6.25 minutes on CPU.
+Only this baseline has been repaired; the other eight candidates still need the same protocol.</p>
+<p>This is a post-training recalibration variant. It does not reconstruct the moving averages an error-free training
+run would have saved or prove numerical equivalence to that run. Comparisons should use a consistent calibration
+protocol. The native TPU defect still needs isolation before further training.</p>
+<p><a href="recalibration-pilot.json">Verified pilot metrics</a></p><h2>Next step</h2><p>Validate BatchNorm state updates and checkpoint persistence on the native TPU path. Apply
+training-only BatchNorm recalibration to the existing checkpoints and rerun the fixed frozen evaluation, keeping corrected
 results separate from these raw outputs. Do not use per-batch normalization across the validation/test set as a replacement protocol.</p>
 <p class="muted">Source: the nine immutable validation JSONs and training logs in results/simsiam_sgd_tpu_v1;
 training code commit 9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d. All nine configs, the shared split hash,

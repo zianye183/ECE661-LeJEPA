@@ -428,3 +428,59 @@ verified cloud-object sizes and MD5 hashes; local checks verified all nine confi
 the common validation split hash, finite 200-epoch logs, and final step counts.
 The original ranking JSON is preserved verbatim; `provenance.json` records why its
 selected candidate must not be treated as an approved hyperparameter choice.
+
+### Baseline recovered without SSL retraining
+
+A subsequent CPU-only pilot repaired the baseline checkpoint (LR 0.06 /
+WD 0.0005) by recomputing only its backbone BatchNorm running statistics with
+`torch.optim.swa_utils.update_bn`. Calibration made one pass over the existing
+45,000-image fit partition, using deterministic unaugmented CIFAR normalization
+and batch size 256. It used neither labels in the update nor any held-out/test
+images. Encoder, projector and predictor parameters remained bitwise identical
+to the original checkpoint. Only 60 backbone BN state buffers changed.
+
+The original frozen evaluation was then repeated: the same 45k/5k split, seed
+661, fixed 100-epoch SGD linear probe, k-NN settings and rank definition.
+
+| Metric | Original raw TPU evaluation | Recalibrated CPU evaluation |
+|---|---:|---:|
+| Frozen linear validation top-1 | 1.00% | 61.50% |
+| k-NN validation top-1 | 0.62% | 58.20% |
+| Validation effective rank | 1.00 | 347.99 |
+
+Calibration took 181 seconds; calibration plus extraction and evaluation took
+375 seconds (about 6.25 minutes) on the local CPU, with no new TPU spending.
+The original file's SHA-256 was unchanged. A separate reload check confirmed
+that all learned parameters still matched the source and the saved repaired
+checkpoint reproduced 512 cached feature rows bitwise exactly. The repair
+script now also checks state equality after serialization before evaluation.
+
+This proves that the baseline weights are recoverable for frozen-backbone
+evaluation. The other eight candidates have not yet received this repair or
+corrected evaluation. Apply one fixed calibration protocol to all nine before
+selecting hyperparameters; preserve the raw table as the failed-evaluation audit.
+The new results are a documented post-training recalibration variant, not an
+exact reconstruction of the missing historical EMA statistics. The original
+evaluation was on TPU and this pilot on CPU; the preceding same-device CPU
+diagnostic independently showed the saved-statistics failure. The native TPU
+state-update defect still needs isolation before future training.
+
+Recovery does not prove equivalence to an error-free run. If the defect was limited
+to stored running statistics, training-time BatchNorm still used batch statistics,
+so the learned parameters may be unaffected. However, this pilot cannot rule out
+other native TPU training defects. Recalibration estimates fresh statistics on
+unaugmented fit images, rather than reconstructing the augmented training EMA.
+Use the same calibration protocol for every candidate; direct comparisons with
+other methods should also account for whether their checkpoints were recalibrated.
+
+The repaired checkpoint is for frozen-backbone evaluation only: projector BN
+statistics are not repaired. Files are stored locally under
+`output/simsiam-bn-recovery-2026-12-05/baseline` in the parent workspace; large
+checkpoints/features are not committed. See the
+[pilot metrics](../results/simsiam_sgd_tpu_v1/recalibration_pilot/lr0.06_wd0.0005.json)
+and [reload verification](../results/simsiam_sgd_tpu_v1/recalibration_pilot/reload-verification.json).
+
+Reproduce with `scripts/recalibrate_simsiam_bn.py --checkpoint SOURCE --train-file
+CIFAR_TRAIN --output NEW_OUTPUT`. The script preserves its source and refuses
+to replace prior derived artifacts. Reference:
+[PyTorch BatchNorm recalibration](https://docs.pytorch.org/docs/2.15/optim.html#torch.optim.swa_utils.update_bn).
