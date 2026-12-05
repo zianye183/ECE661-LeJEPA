@@ -242,5 +242,36 @@ training process is running. The nine-candidate SimSiam SGD protocol is unchange
 Local records are in
 `output/simsiam-tpu-sweep-2026-12-04/training-launch-20261205T012330Z/`.
 
+### Active training handoff, starting 20:40 EST
+
+David authorized another five hours of hourly checks and explicitly asked the
+assistant to stay active and start training as soon as a host is available.
+The allocation checks began at 20:40 EST, with hourly rounds through 01:40 EST.
+The same flex-only, two-host, five-minute pending cutoff and $21.60 cumulative
+budget apply. Prior reported usage is $1.4346.
+
+The assistant remains responsible for immediate SSH inspection, verified
+persistent storage, isolated runtime installation, a native smoke test and a
+short pilot before launching the prepared 200-epoch runs. A separate local
+`scripts/tpu_training_guard.py` provides a fallback: it releases only this
+monitor's hosts if setup is not acknowledged within three minutes of discovery,
+setup/smoke/pilot exceeds twenty minutes, the handoff is marked failed/done, or
+the known training PID is confirmed to have exited. SSH transport failure alone
+does not prove that training stopped. The guard never allocates or renews a host
+and prevents idle sleep while active. Its timing and state tests, the allocator
+tests, and the sweep tests passed together: **21 tests**.
+
+Handoff markers are written atomically as `training-handoff-SESSION.json` in
+the monitor directory. They record phase, setup start time and, once launched,
+the remote training PID. Runtime installation and the TPU smoke test have not
+yet been verified on hardware; this is an active attempt, not a training result.
+If setup fails, release the host and investigate before allocating again.
+
+The current monitor directory is recorded in
+`output/simsiam-tpu-sweep-2026-12-04/current-active-training-watch.txt` in the
+parent workspace. `status.json` records allocation state and
+`training-guard-events.jsonl` records guard decisions. The assistant must verify
+live broker state after the monitor exits; its exit snapshot can become stale.
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
