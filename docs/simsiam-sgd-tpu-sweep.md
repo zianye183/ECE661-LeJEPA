@@ -323,3 +323,42 @@ usage remains $1.4346. See the
 
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
+
+### Successful four-chip launch, December 5 at 00:19 EST
+
+The next requested flex pass succeeded in its first zone, `europe-west4-a`.
+The four-chip host became SSH-accessible at 00:23:52 EST, so no other zone was
+requested. This is a live training launch, not completed sweep results.
+
+The actual host runs Ubuntu 22.04.5. A user-local Python 3.12.16 environment
+uses CPU PyTorch 2.15.0, torchvision 0.29.2, TorchTPU 0.3.0, and libtpu 0.0.54.
+All four chips passed simultaneous tensor checks with one visible device per
+process. The SimSiam fake-data smoke test completed two training steps, saved
+finite CPU checkpoint tensors on the verified shared mount, and resumed
+successfully. Training uses TorchTPU deferred-and-fused eager execution and
+tcmalloc; the model, objective, augmentation settings, and SGD grid are unchanged.
+
+Each of the first four candidates then completed a three-epoch CIFAR-100 pilot
+in 47.5–48.6 training seconds, including initial compilation. The full sweep
+resumed those checkpoints at 00:38 EST. At the 00:41 EST snapshot, all four
+candidates had completed eight or nine epochs with finite metrics and a saved
+epoch-five checkpoint. Nine candidates are planned; no 200-epoch run or final
+validation result was complete at that snapshot. Early speed is encouraging,
+but does not guarantee that all training and validation will finish in this
+reservation.
+
+The source used by the TPU is commit
+`9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d`. Artifacts are under
+`/mnt/group/david/simsiam_sgd_tpu_fourchip_20261205T051917Z`; checkpoints are
+saved every five epochs. The local guard releases the host when its tracked
+training process exits, or at **03:55:18 EST / 08:55:18 UTC**. An independent
+remote timeout bounds the training process to the same deadline. No automatic
+renewal is enabled. Reported new usage at 00:41 EST was $1.71; the cumulative
+task total was $3.1446 at that time, and continues to increase while running.
+The original $21.60 task cap remains in force.
+
+See the [launch and progress audit](simsiam-tpu-training-launch-2026-12-05.json).
+It records a point-in-time snapshot; query the broker and training logs for
+current state. Local runtime logs, exact setup/launch shell scripts, the sweep
+manifest and guard handoff are retained in the parent workspace under
+`output/simsiam-tpu-sweep-2026-12-04/fourchip-training-20261205T051917Z`.

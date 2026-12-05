@@ -1,0 +1,154 @@
+{
+  "checked_at_utc": "2026-12-05T05:41:15.467628+00:00",
+  "outcome": "training_running_after_verified_pilot",
+  "shape": "v6e-4",
+  "zone": "europe-west4-a",
+  "provisioning": "FLEX_START",
+  "requested_at_utc": "2026-12-05T05:19:18.871753+00:00",
+  "ssh_verified_at_utc": "2026-12-05T05:23:52.042218+00:00",
+  "requested_hours": 3.7,
+  "quoted_reservation_usd": 19.98,
+  "hourly_rate_usd": 5.4,
+  "cumulative_task_cap_usd": 21.6,
+  "additional_reported_cost_usd_at_snapshot": 1.71,
+  "prior_task_reported_cost_usd": 1.4346,
+  "cumulative_reported_cost_usd_at_snapshot": 3.1446,
+  "cost_is_final": false,
+  "stop_by_utc": "2026-12-05T08:55:18.871752+00:00",
+  "automatic_renewal": false,
+  "other_zones_requested_this_pass": false,
+  "training_started": true,
+  "completed_200_epoch_candidates": 0,
+  "planned_candidates": 9,
+  "concurrent_training_candidates": 4,
+  "source_commit": "9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d",
+  "source_branch": "exp/simsiam-sgd-tpu-sweep",
+  "method": "simsiam",
+  "optimizer": "sgd",
+  "dataset": "cifar100",
+  "seed": 0,
+  "epochs": 200,
+  "warmup_epochs": 10,
+  "batch_size": 256,
+  "learning_rates": [
+    0.03,
+    0.06,
+    0.12
+  ],
+  "weight_decays": [
+    0.00025,
+    0.0005,
+    0.001
+  ],
+  "runtime": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "torch_tpu": "0.3.0",
+    "libtpu": "0.0.54"
+  },
+  "native_tensor_checks": {
+    "simultaneous_chips": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "visible_device_count_per_process": 1,
+    "all_passed": true
+  },
+  "smoke": {
+    "method": "simsiam",
+    "dataset": "fake",
+    "epochs": 1,
+    "batch_size": 256,
+    "steps": 2,
+    "train_seconds": 10.6,
+    "finite_metrics": true,
+    "cpu_checkpoint_finite_model_tensors": true,
+    "resume_passed": true
+  },
+  "pilot": {
+    "completed_epochs_per_candidate": 3,
+    "steps_per_candidate": 585,
+    "candidates": {
+      "lr0.06_wd0.0005": 47.54833269119263,
+      "lr0.06_wd0.00025": 47.7894766330719,
+      "lr0.06_wd0.001": 48.59902310371399,
+      "lr0.03_wd0.0005": 48.01930904388428
+    },
+    "finite_epoch_metrics": true,
+    "checkpoint_and_progress_files_saved": true
+  },
+  "training_process_alive": true,
+  "training_guard_active_at_snapshot": true,
+  "runs_at_snapshot": {
+    "lr0.03_wd0.0005": {
+      "last_epoch_metrics": {
+        "epoch": 7,
+        "step": 1560,
+        "lr": 0.024,
+        "time_s": 130.0,
+        "loss": -0.90234375,
+        "z_std": 0.01433404441922903,
+        "probe_loss": 6.554204940795898,
+        "probe_acc": 0.032932695001363754
+      },
+      "checkpoint_progress": {
+        "completed_epochs": 5,
+        "train_time_s": 81.37655401229858
+      }
+    },
+    "lr0.06_wd0.00025": {
+      "last_epoch_metrics": {
+        "epoch": 8,
+        "step": 1755,
+        "lr": 0.054,
+        "time_s": 143.6,
+        "loss": -0.875,
+        "z_std": 0.015747521072626114,
+        "probe_loss": 6.358362197875977,
+        "probe_acc": 0.0377604179084301
+      },
+      "checkpoint_progress": {
+        "completed_epochs": 5,
+        "train_time_s": 81.37380075454712
+      }
+    },
+    "lr0.06_wd0.0005": {
+      "last_epoch_metrics": {
+        "epoch": 8,
+        "step": 1755,
+        "lr": 0.054,
+        "time_s": 143.3,
+        "loss": -0.83203125,
+        "z_std": 0.015974335372447968,
+        "probe_loss": 6.113741397857666,
+        "probe_acc": 0.036598559468984604
+      },
+      "checkpoint_progress": {
+        "completed_epochs": 5,
+        "train_time_s": 81.02645230293274
+      }
+    },
+    "lr0.06_wd0.001": {
+      "last_epoch_metrics": {
+        "epoch": 8,
+        "step": 1755,
+        "lr": 0.054,
+        "time_s": 143.3,
+        "loss": -0.75,
+        "z_std": 0.01731073670089245,
+        "probe_loss": 4.978339672088623,
+        "probe_acc": 0.04615384712815285
+      },
+      "checkpoint_progress": {
+        "completed_epochs": 5,
+        "train_time_s": 81.44332575798035
+      }
+    }
+  },
+  "persistent_output_path": "/mnt/group/david/simsiam_sgd_tpu_fourchip_20261205T051917Z",
+  "selection": "Train-only 45k/5k linear-probe validation after each complete run; rank all nine only once complete. No test-set evaluation in this sweep."
+}
