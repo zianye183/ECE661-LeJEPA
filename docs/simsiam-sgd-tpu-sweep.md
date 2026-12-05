@@ -304,5 +304,13 @@ This entry records the launch protocol; hardware availability and training
 outcomes must be verified separately. Local state is identified by
 `output/simsiam-tpu-sweep-2026-12-04/current-fourchip-training.txt`.
 
+Verified outcome at 21:57 EST: no four-chip host became usable. Europe, both
+East US zones and South America remained unavailable through their five-minute
+windows and were cancelled. Central US rejected its request for exhausted
+capacity. All five requests are closed, and both the monitor and training guard
+have exited. No native TPU smoke test or training ran. This attempt added $0.00
+in reported usage; the task total remains $1.4346. See the
+[four-chip retry audit](simsiam-tpu-fourchip-retry-2026-12-04.json).
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
