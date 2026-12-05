@@ -1,0 +1,40 @@
+{
+  "updated_at_utc": "2026-12-05T06:08:35.523390+00:00",
+  "authorization": "User requested stopping when all nine existing runs finish and authorized a modest overrun of the prior budget.",
+  "scope": "Existing nine-candidate SimSiam SGD sweep and train-only validation; no added experiments or automatic new allocations.",
+  "shutdown_policy": "Release host on sweep coordinator exit: all nine training and evaluation jobs complete, or failure.",
+  "local_time_cutoff_removed": true,
+  "remote_time_cutoff_removed": true,
+  "previous_assistant_cutoff_utc": "2026-12-05T08:55:18.871752+00:00",
+  "provider_expiry_utc": "2026-12-05T09:11:19+00:00",
+  "provider_expiry_changed": false,
+  "provider_extension_support": "Published CLI offers start/list/stop and docs describe fixed-length sessions; no supported in-place extension command found.",
+  "hourly_rate_usd": 5.4,
+  "original_task_budget_usd": 21.6,
+  "guard_restarted": false,
+  "guard_handoff_verified": true,
+  "training_restarted": false,
+  "training_process_survived": true,
+  "disposable_timeout_removal_check_passed": true,
+  "guard_tests_passed": 6,
+  "actual_handoff_checked_past_old_deadline": true,
+  "progress_checked_at_utc": "2026-12-05T06:08:57.968740+00:00",
+  "progress_after_removal": {
+    "lr0.03_wd0.0005": {
+      "completed_epochs": 124,
+      "checkpoint_epochs": 120
+    },
+    "lr0.06_wd0.00025": {
+      "completed_epochs": 124,
+      "checkpoint_epochs": 120
+    },
+    "lr0.06_wd0.0005": {
+      "completed_epochs": 124,
+      "checkpoint_epochs": 120
+    },
+    "lr0.06_wd0.001": {
+      "completed_epochs": 124,
+      "checkpoint_epochs": 120
+    }
+  }
+}

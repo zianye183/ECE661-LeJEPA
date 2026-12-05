@@ -350,15 +350,37 @@ reservation.
 The source used by the TPU is commit
 `9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d`. Artifacts are under
 `/mnt/group/david/simsiam_sgd_tpu_fourchip_20261205T051917Z`; checkpoints are
-saved every five epochs. The local guard releases the host when its tracked
-training process exits, or at **03:55:18 EST / 08:55:18 UTC**. An independent
-remote timeout bounds the training process to the same deadline. No automatic
+saved every five epochs. At launch, the local guard was set to release the host
+when its tracked training process exited, or at **03:55:18 EST / 08:55:18 UTC**. An independent
+remote timeout initially bounded the training process to the same deadline. No automatic
 renewal is enabled. Reported new usage at 00:41 EST was $1.71; the cumulative
 task total was $3.1446 at that time, and continues to increase while running.
-The original $21.60 task cap remains in force.
+The original $21.60 task cap applied at that launch snapshot. See the later
+shutdown-policy change below.
 
 See the [launch and progress audit](simsiam-tpu-training-launch-2026-12-05.json).
 It records a point-in-time snapshot; query the broker and training logs for
 current state. Local runtime logs, exact setup/launch shell scripts, the sweep
 manifest and guard handoff are retained in the parent workspace under
 `output/simsiam-tpu-sweep-2026-12-04/fourchip-training-20261205T051917Z`.
+
+### Completion-based shutdown authorized at 01:08 EST
+
+David requested releasing the TPU when all nine existing runs finish, allowing
+a modest overrun of the prior $21.60 budget. The assistant's 03:55 EST cutoff
+has therefore been removed from both the local handoff and the remote timeout.
+The guard remained running: its probe of the actual training coordinator was
+observed before removing only the timeout wrapper. A disposable-process check
+verified that this operation preserves the child process. The original training
+coordinator and its workers continued without restarting; six guard tests passed,
+and the actual updated handoff was checked to allow live training past the old
+deadline while still releasing the host after confirmed process exit.
+
+The guard now releases the host when the sweep coordinator exits after all nine
+training and validation jobs, or on failure. This does not add experiments or
+allocate another host. The **course service's independent expiry remains
+04:11:19 EST / 09:11:19 UTC**. Its published CLI exposes start/list/stop, with no
+supported in-place extension command found; removing our timer cannot override
+that service expiry. The current completion estimate remains before it.
+
+See the [shutdown-policy audit](simsiam-tpu-shutdown-policy-2026-12-05.json).
