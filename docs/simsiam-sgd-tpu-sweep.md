@@ -273,5 +273,13 @@ parent workspace. `status.json` records allocation state and
 `training-guard-events.jsonl` records guard decisions. The assistant must verify
 live broker state after the monitor exits; its exit snapshot can become stale.
 
+David stopped this attempt at approximately 20:59 EST on December 4. Only the
+first all-zone round ran; it found no usable host. The stop request cancels the
+remaining hourly checks. The live broker check at 20:59 EST showed no active
+reservations; no training had started. Reported cumulative usage remains
+$1.4346, with no additional usage in this attempt. The setup-and-launch helper
+was preserved as an unlaunched local draft in the monitor's `drafts/` directory;
+it has not been verified on a TPU. Resume only on David's instruction.
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
