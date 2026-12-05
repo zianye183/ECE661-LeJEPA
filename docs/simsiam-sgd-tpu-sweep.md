@@ -213,7 +213,7 @@ Create an empty `STOP` file in that directory to cancel this monitor's active
 requests and stop future rounds. A shared lock prevents a second monitor from
 running concurrently; never restart into an existing status directory blindly.
 
-Latest verified outcome (20:21 EST, December 4): all five zones were attempted
+Hourly-monitor outcome (verified 20:21 EST, December 4): all five zones were attempted
 in round one. `europe-west4-a` became SSH-accessible at 18:26 EST. The other
 four attempts failed or were cancelled without usable access. The monitor
 stopped at 18:28 after finding that host; it did not run the later hourly rounds.
@@ -226,6 +226,21 @@ usage is $1.4346. There are no active or pending sessions and no monitor remains
 scheduled. The original `status.json` preserves the monitor's exit snapshot;
 `live-status.json` records the subsequent broker verification and closure.
 See the [updated allocation audit](simsiam-tpu-flex-retries-2026-12-04.json).
+
+### Training launch attempt at 20:23 EST
+
+After David requested starting training on any available host, all five zones
+were tried again, with Europe first and at most two one-chip flex requests open.
+Europe, both East US zones, and South America remained unavailable until their
+five-minute cutoffs and were cancelled. Central US rejected the request with
+`ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS`. No host exposed usable SSH, so
+environment installation, the native smoke test and training could not begin.
+
+At 20:36 EST, every request was verified closed. This attempt added $0.00 in
+reported usage; cumulative task usage remains $1.4346. No allocation monitor or
+training process is running. The nine-candidate SimSiam SGD protocol is unchanged.
+Local records are in
+`output/simsiam-tpu-sweep-2026-12-04/training-launch-20261205T012330Z/`.
 
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
