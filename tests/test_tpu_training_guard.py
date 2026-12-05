@@ -33,3 +33,9 @@ def test_training_requires_verified_process_exit_not_transport_failure():
 def test_invalid_handoff_does_not_keep_host_idle():
     assert guard.release_reason(dict(phase='training', remote_pid=0), 0, 1) == 'invalid_training_pid'
     assert guard.release_reason(dict(phase='unknown'), 0, 1) == 'invalid_handoff_phase'
+
+
+def test_reservation_deadline_stops_even_a_live_training_process():
+    marker = dict(phase='training', remote_pid=321, stop_by_timestamp=1000)
+    assert guard.release_reason(marker, 0, 999, True) is None
+    assert guard.release_reason(marker, 0, 1000, True) == 'reservation_time_limit'

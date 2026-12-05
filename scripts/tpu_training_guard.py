@@ -23,6 +23,8 @@ FINISHED = {'capacity_found', 'completed_no_capacity', 'error', 'stopped'}
 def release_reason(marker, ready_since, now, process_alive=None):
     if marker is None:
         return 'no_training_handoff' if now - ready_since > 180 else None
+    if marker.get('stop_by_timestamp') is not None and now >= float(marker['stop_by_timestamp']):
+        return 'reservation_time_limit'
     phase = marker.get('phase')
     if phase in {'failed', 'done'}:
         return 'training_' + phase

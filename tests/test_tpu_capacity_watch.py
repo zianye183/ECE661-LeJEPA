@@ -31,17 +31,20 @@ class Pool:
 
 
 class FakeBroker:
-    def __init__(self, clock, ready=False):
+    def __init__(self, clock, ready=False, shape="v6e-1", hours=4):
         self.clock, self.ready = clock, ready
+        self.shape, self.hours = shape, hours
         self.records, self.start_times, self.stop_times = [], {}, {}
         self.max_open = 0
     def rows(self):
         return [dict(r) for r in self.records]
     def quote(self, zone):
-        return quote()
+        q = quote()
+        q.update(shape=self.shape, hours=self.hours, reserved_usd=(5.4 if self.shape == 'v6e-4' else 1.35) * self.hours)
+        return q
     def start(self, zone):
         sid = str(len(self.records))
-        r = dict(id=sid, zone=zone, state="running" if self.ready else "pending", shape="ct6e-standard-1t",
+        r = dict(id=sid, zone=zone, state="running" if self.ready else "pending", shape="ct6e-standard-4t" if self.shape == 'v6e-4' else "ct6e-standard-1t",
                  provisioning="FLEX_START", est_cost_usd=0, ssh="host" if self.ready else None)
         self.records.append(r)
         self.start_times[sid] = self.clock.time()
@@ -81,10 +84,11 @@ class CapacityTests(unittest.TestCase):
         self.assertFalse(watch.needs_cancel(dict(a, ready=True), dict(state="running"), 400))
         self.assertFalse(watch.needs_cancel(a, dict(state="ended"), 400))
 
-    def round(self, ready=False, action="keep"):
+    def round(self, ready=False, action="keep", shape="v6e-1", hours=4, max_open=2):
         clock = Clock()
-        broker = FakeBroker(clock, ready)
+        broker = FakeBroker(clock, ready, shape, hours)
         obj = watch.Watch.__new__(watch.Watch)
+        obj.shape, obj.hours, obj.max_open = shape, hours, max_open
         with tempfile.TemporaryDirectory() as folder:
             obj.out = Path(folder)
             obj.broker, obj.initial_ids, obj.prior_ids = broker, set(), set()
@@ -115,6 +119,26 @@ class CapacityTests(unittest.TestCase):
         obj, broker = self.round(ready=True, action='release')
         self.assertEqual(broker.max_open, 2)
         self.assertTrue(all(r['state'] == 'ended' for r in broker.records))
+
+    def test_four_chip_duration_accounts_for_prior_spending(self):
+        rows = [dict(id='prior', state='ended', est_cost_usd=1.4346)]
+        q = quote()
+        q.update(shape='v6e-4', hours=3.7, reserved_usd=19.98)
+        self.assertEqual(watch.admission(rows, [], ['prior'], q, 'v6e-4', 3.7, 1), (True, 'ok'))
+        q.update(hours=4, reserved_usd=21.6)
+        self.assertEqual(watch.admission(rows, [], ['prior'], q, 'v6e-4', 4, 1), (False, 'budget_limit'))
+
+    def test_four_chip_search_is_sequential_and_reconciles_all_five(self):
+        obj, broker = self.round(shape='v6e-4', hours=3.7, max_open=1)
+        self.assertEqual([a['zone'] for a in obj.attempts], watch.ZONES)
+        self.assertEqual(broker.max_open, 1)
+        self.assertTrue(all(r['state'] == 'ended' for r in broker.records))
+
+    def test_first_ready_four_chip_host_stops_search(self):
+        obj, broker = self.round(ready=True, shape='v6e-4', hours=3.7, max_open=1)
+        self.assertEqual(len(obj.attempts), 1)
+        self.assertTrue(obj.attempts[0]['ready'])
+        self.assertEqual(broker.stop_times, {})
 
 
 if __name__ == '__main__':

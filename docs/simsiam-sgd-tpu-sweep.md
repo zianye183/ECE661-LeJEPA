@@ -281,5 +281,28 @@ $1.4346, with no additional usage in this attempt. The setup-and-launch helper
 was preserved as an unlaunched local draft in the monitor's `drafts/` directory;
 it has not been verified on a TPU. Resume only on David's instruction.
 
+### Four-chip retry at 21:33 EST
+
+David requested one more all-zone check for a four-chip host and training if
+available. This is one pass, not a restart of the hourly schedule. The monitor
+now accepts an explicit shape, duration, zone order and concurrency limit;
+the original one-chip defaults remain unchanged.
+
+With $1.4346 already reported against the $21.60 task cap, this attempt requests
+one `v6e-4` flex host at a time for 3.7 hours: a $19.98 reservation at the quoted
+$5.40/hour rate. Zones are Europe, East US b, East US a, South America, then
+Central US. Requests without usable SSH are cancelled at five minutes; the
+first usable host stops the search. The prepared sweep can then use independent
+workers on chips `0,1,2,3` after hardware and checkpoint checks.
+
+For a usable host, set the handoff marker's `stop_by_timestamp` to the allocation
+request time plus 3.6 hours, allowing cleanup time within the reserved budget.
+The guard releases a host at this deadline even if its training PID remains
+alive. It also retains the three-minute handoff and twenty-minute setup limits.
+The allocation, guard and sweep checks passed together: **25 tests**.
+This entry records the launch protocol; hardware availability and training
+outcomes must be verified separately. Local state is identified by
+`output/simsiam-tpu-sweep-2026-12-04/current-fourchip-training.txt`.
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
