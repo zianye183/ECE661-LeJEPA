@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-12-05T04:22:53.541964+00:00",
+  "shape": "v6e-4",
+  "provisioning": "FLEX_START",
+  "requested_hours_per_host": 3.7,
+  "quoted_reservation_per_host_usd": 19.98,
+  "pending_cutoff_seconds": 300,
+  "maximum_concurrency": 1,
+  "outcome": "no_usable_host_within_five_minutes",
+  "training_started": false,
+  "native_tpu_smoke_test_ran": false,
+  "additional_reported_cost_usd": 0.0,
+  "cumulative_task_reported_cost_usd": 1.4346,
+  "active_requests_remaining": 0,
+  "monitor_running": false,
+  "training_guard_running": false,
+  "attempts": [
+    {
+      "zone": "europe-west4-a",
+      "requested_at_utc": "2026-12-05T03:58:06.493036+00:00",
+      "cancellation_requested_at_utc": "2026-12-05T04:03:10.478390+00:00",
+      "provider_final_state": "failed",
+      "ended_at": "2026-12-05T04:03:56.216709+00:00",
+      "reported_cost_usd": 0.0,
+      "provider_error": "OPERATION_CANCELED_BY_USER: Operation was canceled by user ''."
+    },
+    {
+      "zone": "us-east5-b",
+      "requested_at_utc": "2026-12-05T04:03:39.494553+00:00",
+      "cancellation_requested_at_utc": "2026-12-05T04:08:40.068293+00:00",
+      "provider_final_state": "ended",
+      "ended_at": "2026-12-05T04:09:56.217796+00:00",
+      "reported_cost_usd": 0.0,
+      "provider_error": null
+    },
+    {
+      "zone": "us-east5-a",
+      "requested_at_utc": "2026-12-05T04:10:02.231622+00:00",
+      "cancellation_requested_at_utc": "2026-12-05T04:15:06.914301+00:00",
+      "provider_final_state": "ended",
+      "ended_at": "2026-12-05T04:15:56.218874+00:00",
+      "reported_cost_usd": 0.0,
+      "provider_error": null
+    },
+    {
+      "zone": "southamerica-west1-a",
+      "requested_at_utc": "2026-12-05T04:16:01.912571+00:00",
+      "cancellation_requested_at_utc": "2026-12-05T04:21:05.743868+00:00",
+      "provider_final_state": "ended",
+      "ended_at": "2026-12-05T04:21:56.220127+00:00",
+      "reported_cost_usd": 0.0,
+      "provider_error": null
+    },
+    {
+      "zone": "us-central1-b",
+      "requested_at_utc": "2026-12-05T04:21:59.168084+00:00",
+      "cancellation_requested_at_utc": null,
+      "provider_final_state": "failed",
+      "ended_at": null,
+      "reported_cost_usd": 0.0,
+      "provider_error": "ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS: Google could not allocate the requested TPU in us-central1-b within the allocation window. Retry later or choose another allowed zone with --zone."
+    }
+  ]
+}

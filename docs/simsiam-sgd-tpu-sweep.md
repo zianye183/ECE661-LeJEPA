@@ -312,5 +312,14 @@ have exited. No native TPU smoke test or training ran. This attempt added $0.00
 in reported usage; the task total remains $1.4346. See the
 [four-chip retry audit](simsiam-tpu-fourchip-retry-2026-12-04.json).
 
+At David's request, the same four-chip all-zone pass was repeated from 22:58
+to 23:22 EST. It again produced no usable host: four requests reached their
+five-minute cutoffs and were cancelled, while Central US rejected its request
+for exhausted capacity. A fresh broker check at 23:22 EST confirmed all five
+requests closed and $0.00 additional reported usage. Training and the native
+TPU smoke test did not start. The monitor and guard exited; cumulative reported
+usage remains $1.4346. See the
+[22:58 retry audit](simsiam-tpu-fourchip-retry-2026-12-04-2258.json).
+
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).
