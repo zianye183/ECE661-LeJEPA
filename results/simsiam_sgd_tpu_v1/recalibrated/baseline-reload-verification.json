@@ -1,0 +1,8 @@
+{
+  "repaired_checkpoint_reload_passed": true,
+  "learned_parameters_bitwise_equal_to_original_after_reload": true,
+  "feature_rows_checked": 512,
+  "reloaded_features_bitwise_match_cached_evaluation": true,
+  "max_feature_absolute_difference": 0.0,
+  "backbone_bn_layers_with_nondefault_statistics_after_reload": 20
+}

@@ -1,0 +1,14 @@
+{
+  "candidates_verified": 9,
+  "all_learned_parameters_unchanged": true,
+  "all_original_checkpoints_preserved": true,
+  "all_share_calibration_protocol_and_probe_config": true,
+  "all_share_validation_split": true,
+  "all_default_backbone_bn_layers_before": 20,
+  "all_repaired_checkpoints_reload_verified": true,
+  "all_evaluation_bn_buffers_unchanged": true,
+  "new_tpu_reservations": 0,
+  "recovery_script_sha256": "793353c46c40f81b343299dafcbb627711e5d57fbeb931a347ba62aa63596c5d",
+  "source_training_commit": "9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d",
+  "recovery_script_commit": "ba084e7d8fb4306ffdf47a20d58e7348d1af35ec"
+}

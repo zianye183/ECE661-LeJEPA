@@ -36,11 +36,11 @@ def font(size, bold=False, mono=False):
 
 
 class Canvas:
-    def __init__(self):
+    def __init__(self, title="SimSiam 3 by 3 TPU sweep: raw validation results with a BatchNorm warning"):
         self.im = Image.new("RGB", (W, H), "white")
         self.draw = ImageDraw.Draw(self.im)
         self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-                    '<title>SimSiam 3 by 3 TPU sweep: raw validation results with a BatchNorm warning</title>',
+                    f'<title>{html.escape(title)}</title>',
                     '<rect width="100%" height="100%" fill="white"/>']
 
     def rect(self, x, y, w, h, fill, radius=0):
@@ -222,6 +222,20 @@ protocol. The native TPU defect still needs isolation before further training.</
 <p><a href="recalibration-pilot.json">Verified pilot metrics</a></p>'''
         page = page.replace('<h2>Next step</h2>', recovery+'<h2>Next step</h2>')
         (args.output/'recalibration-pilot.json').write_text(pilot_file.read_text())
+    if (args.results/'recalibrated/ranking.json').exists():
+        page = page.replace('<div class="warning">',
+                            '<p><strong>Update: all nine checkpoints have now been recalibrated and re-evaluated.</strong> '
+                            '<a href="recalibrated/index.html">View the corrected comparison</a>. '
+                            'The original failed evaluations remain below for the audit trail.</p><div class="warning">')
+        page = page.replace('No new TPU training or corrected nine-run evaluation has been run during this results review.',
+                            'No new TPU training was run. A subsequent corrected nine-run evaluation is linked above.')
+        page = page.replace('Only this baseline has been repaired; the other eight candidates still need the same protocol.',
+                            'This was the initial baseline pilot; all eight remaining candidates have since received the same protocol.')
+        page = page.replace('<h2>Next step</h2><p>Validate BatchNorm state updates and checkpoint persistence on the native TPU path. Apply\n'
+                            'training-only BatchNorm recalibration to the existing checkpoints and rerun the fixed frozen evaluation, keeping corrected\n'
+                            'results separate from these raw outputs.',
+                            '<h2>Remaining infrastructure work</h2><p>Validate BatchNorm state updates and checkpoint persistence on the native TPU path. '
+                            'Checkpoint recalibration and fixed frozen evaluation are now complete; corrected results remain separate from these raw outputs.')
     (args.output/"index.html").write_text(page)
     print(f"Rendered {len(rows)} verified rows to {args.output}")
 

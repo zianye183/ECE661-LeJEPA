@@ -1,0 +1,65 @@
+[
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.03_wd0.00025/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": false
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.03_wd0.0005/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": true
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.03_wd0.001/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": true
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.06_wd0.00025/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": true
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.06_wd0.0005/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": false
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.06_wd0.001/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": true
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.12_wd0.00025/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": false
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.12_wd0.0005/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": true
+  },
+  {
+    "path": "runs/simsiam_sgd_tpu_v1/lr0.12_wd0.001/simsiam/cifar100/s0/last.pt",
+    "bytes": 182284828,
+    "md5_verified": true,
+    "generation": null,
+    "downloaded_this_turn": true
+  }
+]

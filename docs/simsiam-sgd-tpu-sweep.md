@@ -484,3 +484,66 @@ Reproduce with `scripts/recalibrate_simsiam_bn.py --checkpoint SOURCE --train-fi
 CIFAR_TRAIN --output NEW_OUTPUT`. The script preserves its source and refuses
 to replace prior derived artifacts. Reference:
 [PyTorch BatchNorm recalibration](https://docs.pytorch.org/docs/2.15/optim.html#torch.optim.swa_utils.update_bn).
+
+### All nine checkpoints recalibrated and re-evaluated
+
+The eight remaining checkpoints completed the same CPU-only protocol as the
+baseline pilot. The two-worker batch took 59.85 minutes;
+the earlier baseline was reused. No 200-epoch SSL run was repeated and no new
+TPU reservation was created. All nine learned parameter sets and original
+checkpoint files remained unchanged.
+
+| Peak LR | Weight decay | Peak LR × WD | Linear validation | k-NN validation | Effective rank |
+|---:|---:|---:|---:|---:|---:|
+| 0.03 | 0.00025 | 0.0000075 | 27.28% | 18.04% | 5.60 |
+| 0.03 | 0.0005 | 0.0000150 | 48.90% | 39.44% | 142.58 |
+| 0.03 | 0.001 | 0.0000300 | 61.62% | 56.32% | 317.02 |
+| 0.06 | 0.00025 | 0.0000150 | 47.28% | 38.52% | 136.04 |
+| 0.06 | 0.0005 | 0.0000300 | 61.50% | 58.20% | 347.99 |
+| 0.06 | 0.001 | 0.0000600 | 42.16% | 30.58% | 127.84 |
+| 0.12 | 0.00025 | 0.0000300 | 61.36% | 58.68% | 363.85 |
+| 0.12 | 0.0005 | 0.0000600 | 53.58% | 43.34% | 231.65 |
+| 0.12 | 0.001 | 0.0001200 | 28.82% | 18.38% | 52.55 |
+
+The highest observed frozen linear validation accuracy is
+61.62% at LR 0.03 / weight decay 0.001.
+The baseline is 61.50%, a difference of
+0.12 percentage points.
+The ranking records the observed validation maximum, not a confirmed improvement
+across seeds. These are held-out training-validation scores, not official CIFAR-100
+test scores or the 1%/10% label probes shown in the supplied SimCLR reference.
+
+The three candidates with peak LR × WD = 0.00003 score 61.36–61.62%; the other
+tested combinations score 27.28–53.58%. This is the strongest region in this
+single-seed sweep. The product is not a complete predictor: the two settings at
+0.00006 differ by 11.42 percentage points. The baseline remains competitive;
+the 0.12-point maximum gain is insufficient evidence of a repeatable improvement.
+
+All nine source files passed cloud size/MD5 verification. All nine checkpoints
+had default saved statistics in all 20 backbone BN layers before repair. Each
+recovery changed only 60 backbone BN buffers, checked learned parameters and
+source-file SHA-256, and kept BN state fixed during evaluation. All repaired
+checkpoint reload checks passed. The calibration partition, normalization,
+batch size, split hash, probe configuration, and CPU/PyTorch versions matched
+the baseline pilot. See the [combined verification](../results/simsiam_sgd_tpu_v1/recalibrated/verification.json).
+
+The original failed evaluation records and ranking remain intact. The corrected
+ranking and all nine metric records are in
+[`results/simsiam_sgd_tpu_v1/recalibrated`](../results/simsiam_sgd_tpu_v1/recalibrated/).
+Repaired model copies and frozen-feature caches are local under
+`output/simsiam-bn-recovery-2026-12-05` in the parent workspace, with the pilot in
+`baseline/` and the eight follow-ups in candidate-named directories. Large model
+and feature files are not committed to GitHub; the original checkpoints remain
+in the course bucket.
+
+- [Corrected table PNG](simsiam-tpu-results-2026-12-05/recalibrated/simsiam_bn_recalibrated_sweep.png)
+- [Corrected table SVG](simsiam-tpu-results-2026-12-05/recalibrated/simsiam_bn_recalibrated_sweep.svg)
+- [Summary and copyable table](simsiam-tpu-results-2026-12-05/recalibrated/index.html)
+
+`scripts/run_simsiam_bn_recovery.py` runs the eight follow-ups with bounded CPU
+concurrency. `scripts/render_simsiam_bn_recovery.py` regenerates the corrected
+table from the committed metrics. The qualifications in the baseline pilot
+still apply: this is post-training BN recalibration, not a reconstruction of
+error-free training. Projector BN state remains unrepaired, so use these copies
+for frozen-backbone evaluation only. The native TPU BN defect still needs
+isolation before future training.

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1190" viewBox="0 0 1700 1190">
+<title>SimSiam SGD: nine recalibrated validation results, with original learned weights</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="38" font-family="Arial,DejaVu Sans,sans-serif" font-size="52" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">SimSiam SGD: recalibrated sweep</text>
+<text x="45" y="116" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">CIFAR-100  ·  Seed 0  ·  200 epochs  ·  10-epoch warmup  ·  Batch size 256</text>
+<rect x="45" y="166" width="1610" height="74" rx="9" fill="#E8F4F2"/>
+<text x="62" y="178" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#216356" text-anchor="start" dominant-baseline="text-before-edge">TRAINING-ONLY BATCHNORM RECALIBRATION</text>
+<text x="62" y="211" font-family="Arial,DejaVu Sans,sans-serif" font-size="22" font-weight="400" fill="#216356" text-anchor="start" dominant-baseline="text-before-edge">All 9 checkpoints evaluated · Learned weights unchanged · Original checkpoints preserved</text>
+<text x="52" y="269" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">Peak LR × WD</text>
+<text x="52" y="303" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">grouped</text>
+<text x="297" y="269" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">Peak LR</text>
+<text x="457" y="269" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">Weight decay</text>
+<text x="747" y="269" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">Validation k-NN</text>
+<text x="747" y="303" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">top-1 accuracy</text>
+<text x="1047" y="269" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">Frozen linear probe</text>
+<text x="1047" y="303" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">validation top-1 accuracy</text>
+<text x="1392" y="269" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">Effective rank</text>
+<text x="1392" y="303" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">validation features</text>
+<rect x="45" y="333" width="1610" height="2" rx="0" fill="#DCE5ED"/>
+<rect x="45" y="347" width="225" height="64" rx="9" fill="#EFF4F8"/>
+<text x="62" y="356.0" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="25" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.0000075</text>
+<text x="62" y="392.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">1 setting</text>
+<text x="297" y="366" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.03</text>
+<text x="457" y="366" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.00025</text>
+<rect x="740" y="347" width="280" height="64" rx="9" fill="#f1f7fb"/>
+<text x="1004" y="366" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">18.04%</text>
+<rect x="1040" y="347" width="325" height="64" rx="9" fill="#f1f7fb"/>
+<text x="1349" y="366" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">27.28%</text>
+<rect x="1385" y="347" width="270" height="64" rx="9" fill="#f1f7fb"/>
+<text x="1639" y="366" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">5.60</text>
+<rect x="45" y="429" width="225" height="136" rx="9" fill="#EFF4F8"/>
+<text x="62" y="474.0" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="25" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.000015</text>
+<text x="62" y="510.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">2 settings</text>
+<text x="297" y="448" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.03</text>
+<text x="457" y="448" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.0005</text>
+<rect x="740" y="429" width="280" height="64" rx="9" fill="#cae3f2"/>
+<text x="1004" y="448" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">39.44%</text>
+<rect x="1040" y="429" width="325" height="64" rx="9" fill="#c2dff0"/>
+<text x="1349" y="448" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">48.90%</text>
+<rect x="1385" y="429" width="270" height="64" rx="9" fill="#d4e8f4"/>
+<text x="1639" y="448" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">142.58</text>
+<text x="297" y="520" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.06</text>
+<text x="457" y="520" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.00025</text>
+<rect x="740" y="501" width="280" height="64" rx="9" fill="#cbe4f2"/>
+<text x="1004" y="520" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">38.52%</text>
+<rect x="1040" y="501" width="325" height="64" rx="9" fill="#c5e1f1"/>
+<text x="1349" y="520" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">47.28%</text>
+<rect x="1385" y="501" width="270" height="64" rx="9" fill="#d6e9f4"/>
+<text x="1639" y="520" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">136.04</text>
+<rect x="45" y="583" width="225" height="208" rx="9" fill="#EFF4F8"/>
+<text x="62" y="664.0" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="25" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.00003</text>
+<text x="62" y="700.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">3 settings</text>
+<text x="297" y="602" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.03</text>
+<text x="457" y="602" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.001</text>
+<rect x="740" y="583" width="280" height="64" rx="9" fill="#aad3ea"/>
+<text x="1004" y="602" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">56.32%</text>
+<rect x="1040" y="583" width="325" height="64" rx="9" fill="#a6d1e9"/>
+<polygon points="1062.00,606.00 1064.22,611.94 1070.56,612.22 1065.59,616.17 1067.29,622.28 1062.00,618.78 1056.71,622.28 1058.41,616.17 1053.44,612.22 1059.78,611.94" fill="#19577E"/>
+<text x="1349" y="602" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="700" fill="#19577E" text-anchor="end" dominant-baseline="text-before-edge">61.62%</text>
+<rect x="1385" y="583" width="270" height="64" rx="9" fill="#b0d6eb"/>
+<text x="1639" y="602" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">317.02</text>
+<text x="297" y="674" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.06</text>
+<text x="457" y="667" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.0005</text>
+<text x="457" y="699" font-family="Arial,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">branch baseline</text>
+<rect x="740" y="655" width="280" height="64" rx="9" fill="#a7d1e9"/>
+<text x="1004" y="674" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">58.20%</text>
+<rect x="1040" y="655" width="325" height="64" rx="9" fill="#a6d1e9"/>
+<text x="1349" y="674" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">61.50%</text>
+<rect x="1385" y="655" width="270" height="64" rx="9" fill="#a9d3ea"/>
+<text x="1639" y="674" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">347.99</text>
+<text x="297" y="746" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.12</text>
+<text x="457" y="746" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.00025</text>
+<rect x="740" y="727" width="280" height="64" rx="9" fill="#a6d1e9"/>
+<polygon points="762.00,750.00 764.22,755.94 770.56,756.22 765.59,760.17 767.29,766.28 762.00,762.78 756.71,766.28 758.41,760.17 753.44,756.22 759.78,755.94" fill="#19577E"/>
+<text x="1004" y="746" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="700" fill="#19577E" text-anchor="end" dominant-baseline="text-before-edge">58.68%</text>
+<rect x="1040" y="727" width="325" height="64" rx="9" fill="#a7d1e9"/>
+<text x="1349" y="746" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">61.36%</text>
+<rect x="1385" y="727" width="270" height="64" rx="9" fill="#a6d1e9"/>
+<polygon points="1407.00,750.00 1409.22,755.94 1415.56,756.22 1410.59,760.17 1412.29,766.28 1407.00,762.78 1401.71,766.28 1403.41,760.17 1398.44,756.22 1404.78,755.94" fill="#19577E"/>
+<text x="1639" y="746" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="700" fill="#19577E" text-anchor="end" dominant-baseline="text-before-edge">363.85</text>
+<rect x="45" y="809" width="225" height="136" rx="9" fill="#EFF4F8"/>
+<text x="62" y="854.0" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="25" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.00006</text>
+<text x="62" y="890.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">2 settings</text>
+<text x="297" y="828" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.06</text>
+<text x="457" y="828" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.001</text>
+<rect x="740" y="809" width="280" height="64" rx="9" fill="#daebf5"/>
+<text x="1004" y="828" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">30.58%</text>
+<rect x="1040" y="809" width="325" height="64" rx="9" fill="#d1e7f3"/>
+<text x="1349" y="828" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">42.16%</text>
+<rect x="1385" y="809" width="270" height="64" rx="9" fill="#d7eaf5"/>
+<text x="1639" y="828" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">127.84</text>
+<text x="297" y="900" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.12</text>
+<text x="457" y="900" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.0005</text>
+<rect x="740" y="881" width="280" height="64" rx="9" fill="#c2dff0"/>
+<text x="1004" y="900" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">43.34%</text>
+<rect x="1040" y="881" width="325" height="64" rx="9" fill="#b8daed"/>
+<text x="1349" y="900" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">53.58%</text>
+<rect x="1385" y="881" width="270" height="64" rx="9" fill="#c2dff0"/>
+<text x="1639" y="900" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">231.65</text>
+<rect x="45" y="963" width="225" height="64" rx="9" fill="#EFF4F8"/>
+<text x="62" y="972.0" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="25" font-weight="700" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.00012</text>
+<text x="62" y="1008.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">1 setting</text>
+<text x="297" y="982" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.12</text>
+<text x="457" y="982" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="start" dominant-baseline="text-before-edge">0.001</text>
+<rect x="740" y="963" width="280" height="64" rx="9" fill="#f0f7fb"/>
+<text x="1004" y="982" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">18.38%</text>
+<rect x="1040" y="963" width="325" height="64" rx="9" fill="#eef5fa"/>
+<text x="1349" y="982" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">28.82%</text>
+<rect x="1385" y="963" width="270" height="64" rx="9" fill="#e7f2f9"/>
+<text x="1639" y="982" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="27" font-weight="400" fill="#193247" text-anchor="end" dominant-baseline="text-before-edge">52.55</text>
+<rect x="45" y="1050" width="1610" height="2" rx="0" fill="#DCE5ED"/>
+<text x="45" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">45,000 fit / 5,000 held-out train images · Calibration uses fit images only · No official test-set scores</text>
+<text x="45" y="1106" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">Fixed 100-epoch linear probe · One seed · Post-training recalibration, not an error-free-training replication</text>
+<polygon points="54.00,1141.00 56.22,1146.94 62.56,1147.22 57.59,1151.17 59.29,1157.28 54.00,1153.78 48.71,1157.28 50.41,1151.17 45.44,1147.22 51.78,1146.94" fill="#19577E"/>
+<text x="74" y="1140" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#58718A" text-anchor="start" dominant-baseline="text-before-edge">Highest value within each column · Blue shading is relative within this sweep · 9/9 evaluated</text>
+</svg>

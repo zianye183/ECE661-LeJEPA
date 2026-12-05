@@ -8,7 +8,7 @@ th,td{padding:10px 14px;border-bottom:1px solid #dce5ed;text-align:right}th:firs
 <p>All nine CIFAR-100 runs completed 200 epochs (39,000 steps), using four independent TPU workers.
 Each run took about 48 minutes. The host was released at 03:09:56 EST on December 5; its reported cost was $15.03
 ($16.4646 including earlier allocation attempts).</p>
-<div class="warning"><strong>Do not select hyperparameters from the raw ranking.</strong>
+<p><strong>Update: all nine checkpoints have now been recalibrated and re-evaluated.</strong> <a href="recalibrated/index.html">View the corrected comparison</a>. The original failed evaluations remain below for the audit trail.</p><div class="warning"><strong>Do not select hyperparameters from the raw ranking.</strong>
 The saved BatchNorm means and variances are still 0 and 1 in every backbone BatchNorm layer of all three
 inspected checkpoints, despite counters of 39,000 steps. This makes saved-statistics evaluation unreliable.
 The precise runtime/checkpointing cause has not been isolated.</div>
@@ -42,7 +42,7 @@ batch statistics produced rank 280.75. The high-LR / low-WD checkpoint similarly
 This supports a saved-statistics evaluation defect, rather than interpreting these raw ranks as proof of training collapse.
 The checks covered three of nine checkpoints; the remaining six were not inspected this way.</p>
 <p>The original smoke tests checked finite outputs, checkpoint saving, and resume. They missed this BatchNorm-state defect.
-No new TPU training or corrected nine-run evaluation has been run during this results review.</p>
+No new TPU training was run. A subsequent corrected nine-run evaluation is linked above.</p>
 <h2>Subsequent baseline recovery: no SSL retraining</h2>
 <p>LR 0.06 / WD 0.0005 recovered after one training-only BatchNorm calibration pass.
 Learned parameters remained bitwise unchanged; the original checkpoint was preserved.</p>
@@ -52,13 +52,11 @@ Learned parameters remained bitwise unchanged; the original checkpoint was prese
 <tr><td>Effective rank</td><td>1.00</td><td>347.99</td></tr></table>
 <p>Calibration used the 45k fit partition only, without augmentation or labels; frozen evaluation used the same 5k
 held-out partition. Calibration plus evaluation took 6.25 minutes on CPU.
-Only this baseline has been repaired; the other eight candidates still need the same protocol.</p>
+This was the initial baseline pilot; all eight remaining candidates have since received the same protocol.</p>
 <p>This is a post-training recalibration variant. It does not reconstruct the moving averages an error-free training
 run would have saved or prove numerical equivalence to that run. Comparisons should use a consistent calibration
 protocol. The native TPU defect still needs isolation before further training.</p>
-<p><a href="recalibration-pilot.json">Verified pilot metrics</a></p><h2>Next step</h2><p>Validate BatchNorm state updates and checkpoint persistence on the native TPU path. Apply
-training-only BatchNorm recalibration to the existing checkpoints and rerun the fixed frozen evaluation, keeping corrected
-results separate from these raw outputs. Do not use per-batch normalization across the validation/test set as a replacement protocol.</p>
+<p><a href="recalibration-pilot.json">Verified pilot metrics</a></p><h2>Remaining infrastructure work</h2><p>Validate BatchNorm state updates and checkpoint persistence on the native TPU path. Checkpoint recalibration and fixed frozen evaluation are now complete; corrected results remain separate from these raw outputs. Do not use per-batch normalization across the validation/test set as a replacement protocol.</p>
 <p class="muted">Source: the nine immutable validation JSONs and training logs in results/simsiam_sgd_tpu_v1;
 training code commit 9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d. All nine configs, the shared split hash,
 200-epoch logs, and 39,000-step counts were verified. Retrieved files passed cloud-object MD5 checks.</p>

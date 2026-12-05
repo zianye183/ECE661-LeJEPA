@@ -90,5 +90,13 @@
     "original_checkpoint_preserved": true,
     "remaining_candidates_not_recalibrated": 8,
     "result_file": "recalibration_pilot/lr0.06_wd0.0005.json"
+  },
+  "subsequent_full_recovery": {
+    "candidates": 9,
+    "status": "all_nine_training_only_bn_recalibrated",
+    "ranking_file": "recalibrated/ranking.json",
+    "verification_file": "recalibrated/verification.json",
+    "new_tpu_reservations": 0,
+    "original_raw_ranking_remains_invalid": true
   }
 }
