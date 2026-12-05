@@ -1,0 +1,28 @@
+{
+  "source_commit": "9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d",
+  "python": "3.12.16",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "torch_tpu": "0.3.0",
+    "libtpu": "0.0.54",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "TORCH_TPU_DEFER_AND_FUSE": "1",
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4"
+  },
+  "chip_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "zone": "europe-west4-a",
+  "provisioning": "FLEX_START",
+  "stop_by_timestamp": 1796460918.871752,
+  "public_copy_note": "Session identifier omitted; package versions and execution environment unchanged."
+}

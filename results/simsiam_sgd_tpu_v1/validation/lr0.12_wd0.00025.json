@@ -1,0 +1,86 @@
+{
+  "candidate": "lr0.12_wd0.00025",
+  "validation_linear_top1": 0.01080000028014183,
+  "validation_knn_top1": 0.0082,
+  "validation_effective_rank": 1.0000146945251198,
+  "fit_examples": 45000,
+  "validation_examples": 5000,
+  "validation_indices_sha256": "b1cb08d3dc3beb8fc08a59b0fc53da4368773321cf2cad37c7002e3112b4e270",
+  "selection_metric": "validation_linear_top1",
+  "test_set_accessed": false,
+  "ssl_uses_all_train_images": true,
+  "validation_seed": 661,
+  "config": {
+    "experiment": "simsiam_sgd_tpu_v1/lr0.12_wd0.00025",
+    "seed": 0,
+    "data": {
+      "dataset": "cifar100",
+      "root": "/mnt/group/david/datasets",
+      "fraction": 1.0,
+      "num_workers": 4,
+      "augment": {
+        "crop_scale": [
+          0.2,
+          1.0
+        ],
+        "color_jitter": [
+          0.4,
+          0.4,
+          0.4,
+          0.1
+        ],
+        "color_jitter_p": 0.8,
+        "grayscale_p": 0.2
+      }
+    },
+    "backbone": {
+      "name": "resnet18_cifar"
+    },
+    "train": {
+      "epochs": 200,
+      "batch_size": 256,
+      "warmup_epochs": 10,
+      "amp": true,
+      "online_probe": true,
+      "save_every": 5
+    },
+    "eval": {
+      "knn_k": 20,
+      "knn_temperature": 0.07,
+      "linear_epochs": 100,
+      "linear_lr": 0.1,
+      "linear_batch_size": 1024,
+      "label_fractions": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "label_subset_seed": 0
+    },
+    "logging": {
+      "wandb": false,
+      "wandb_project": "ece661-lejepa"
+    },
+    "method": {
+      "name": "simsiam",
+      "num_views": 2,
+      "proj_dim": 2048,
+      "proj_hidden": 2048,
+      "pred_hidden": 512
+    },
+    "optim": {
+      "name": "sgd",
+      "lr": 0.12,
+      "momentum": 0.9,
+      "weight_decay": 0.00025
+    }
+  },
+  "config_sha256": "81e696484c25270ca5a76c673689c815b9198bb35716e15943ef865e2c8916d2",
+  "device": "tpu",
+  "probe_device": "cpu",
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "train_time_s": 2860.804354429245,
+  "code_commit": "9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d",
+  "torch_tpu": "0.3.0"
+}

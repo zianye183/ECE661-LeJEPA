@@ -1,0 +1,84 @@
+{
+  "retrieved_at_utc": "2026-12-05T20:13:58.533920+00:00",
+  "all_nine_complete": true,
+  "selection_status": "WITHHOLD: saved BatchNorm statistics defective in three representative checkpoints; raw ranking is not a trustworthy hyperparameter recommendation.",
+  "train_split": "all 50000 CIFAR-100 train images for SSL; 45000/5000 supervised fit/validation split",
+  "split_seed": 661,
+  "test_set_accessed": false,
+  "label_fraction_test_probes_run": false,
+  "source_commit": "9e354e27d395be3d5d0a0c00a0fff0f0fd363a4d",
+  "backend": "torch_tpu 0.3.0; PyTorch 2.15.0+cpu; libtpu 0.0.54",
+  "training_process_ended_by_utc": "2026-12-05T08:08:25.131220+00:00",
+  "host_ended_at_utc": "2026-12-05T08:09:56.264350+00:00",
+  "sweep_host_cost_usd": 15.03,
+  "prior_attempt_cost_usd": 1.4346,
+  "cumulative_task_cost_usd": 16.4646,
+  "validation_count": 9,
+  "validation_split_sha256": "b1cb08d3dc3beb8fc08a59b0fc53da4368773321cf2cad37c7002e3112b4e270",
+  "checks": [
+    {
+      "candidate": "lr0.03_wd0.00025",
+      "raw_validation_sha256": "6072f78340b60de3fa25bb2dd4d5f81f00d7f19f6ab47d99a007f58a00b2491c",
+      "metrics_sha256": "1cf70a774888e0b23b0f8b5ab5eed7a7d5278d38974c38665052bb4fc6aa9d55",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.03_wd0.0005",
+      "raw_validation_sha256": "026681da5c4f4d9b0f815949f551dcd393efd2d2e73ce606975559292ee3e1b7",
+      "metrics_sha256": "98ff0aaef39aabf5e3fe955188ec77854e3e9303a4ac07913b076b89715a9bf9",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.03_wd0.001",
+      "raw_validation_sha256": "603702909495a42305182f6a84a57ab63ed27aa50d89bfbc364759cdecb8249c",
+      "metrics_sha256": "eadea99ffa810b560735091ff97259511fc469bf5784966c8d074edb7011d8d9",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.06_wd0.00025",
+      "raw_validation_sha256": "97a25647b52686271d117b787e87d39f7f8070b2487510d60b873a4473d5efbf",
+      "metrics_sha256": "072d006b5074e1380dff9c336bbe7ab063fae5ebce5122968cfd5d0ee6f6f195",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.06_wd0.0005",
+      "raw_validation_sha256": "32d443370aa67ab546462b7236690224e99edd15b48f214fd4f44af257c13e84",
+      "metrics_sha256": "d8cb2203594c317fe72355c33479c098d2d18d8ced833175bb6734c82c59307b",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.06_wd0.001",
+      "raw_validation_sha256": "36402d0d41e8b303526cf77a47404ef66c66b30f29cba7e4ba740f5a3b8564a5",
+      "metrics_sha256": "32a989f77a6f1a0bd7d3ea9ea154a4dca954ea43006741d266c0001abf1f262a",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.12_wd0.00025",
+      "raw_validation_sha256": "d3b284ec17bd7770acf800eaf60a87cebd5332a184ea2f6a57074f45bf82d5ab",
+      "metrics_sha256": "35ffd937d51a92ee5dbd0904431015be4af4b4f328a2ee8ba0b013d6f552690f",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.12_wd0.0005",
+      "raw_validation_sha256": "db95e9c201eed5d6aea66503a0fe0ad66bebc7b6afe078d7076e5484253f76c0",
+      "metrics_sha256": "795bc42cc2daf4c3153fede81a7392808aa193f5de688a08a8f6e9e7c7c1becf",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    },
+    {
+      "candidate": "lr0.12_wd0.001",
+      "raw_validation_sha256": "568668cb08f5941d403f652110b0eb51faaaca6856eee8f82c63cc5bcf1476b9",
+      "metrics_sha256": "d7bcd5126612316778273f6c0e4858d634dd414973bce2b10c616a585309b457",
+      "epochs_verified": 200,
+      "steps_verified": 39000
+    }
+  ],
+  "diagnostic_scope": "Three checkpoints, 512 CIFAR training images, CPU float32, saved-statistics versus batch-statistics modes. Diagnostic values are not validation/test scores and are not corrected sweep results."
+}

@@ -1,0 +1,629 @@
+{
+  "samples": 512,
+  "source": "first 512 CIFAR-100 training images; diagnostic only, not a validation score",
+  "device": "cpu",
+  "torch": "2.15.0",
+  "checkpoints": [
+    {
+      "candidate": "lr0.03_wd0.00025",
+      "epoch": 199,
+      "steps": 39000,
+      "all_model_tensors_finite": true,
+      "backbone_batchnorm": [
+        {
+          "name": "bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        }
+      ],
+      "modes": {
+        "saved_eval_statistics": {
+          "finite": true,
+          "effective_rank": 13.604150774881761,
+          "mean_feature_std": 2.7712657058032164e-08,
+          "mean_feature_norm": 0.07453398406505585,
+          "max_abs": 0.02702241949737072,
+          "saved_online_probe_accuracy_on_this_training_sample": 0.0078125
+        },
+        "batch_statistics_diagnostic": {
+          "finite": true,
+          "effective_rank": 35.27974208526412,
+          "mean_feature_std": 0.16475017368793488,
+          "mean_feature_norm": 3.3748955726623535,
+          "max_abs": 5.206412315368652,
+          "saved_online_probe_accuracy_on_this_training_sample": 0.064453125
+        }
+      },
+      "diagnostic_seconds": 4.283783197402954
+    },
+    {
+      "candidate": "lr0.06_wd0.0005",
+      "epoch": 199,
+      "steps": 39000,
+      "all_model_tensors_finite": true,
+      "backbone_batchnorm": [
+        {
+          "name": "bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        }
+      ],
+      "modes": {
+        "saved_eval_statistics": {
+          "finite": true,
+          "effective_rank": 1.0000000141470828,
+          "mean_feature_std": 0.0,
+          "mean_feature_norm": 0.002033308381214738,
+          "max_abs": 0.0012293056352064013,
+          "saved_online_probe_accuracy_on_this_training_sample": 0.015625
+        },
+        "batch_statistics_diagnostic": {
+          "finite": true,
+          "effective_rank": 280.74815633731316,
+          "mean_feature_std": 0.0070449891500175,
+          "mean_feature_norm": 0.19789990782737732,
+          "max_abs": 0.16011445224285126,
+          "saved_online_probe_accuracy_on_this_training_sample": 0.38671875
+        }
+      },
+      "diagnostic_seconds": 4.335492849349976
+    },
+    {
+      "candidate": "lr0.12_wd0.00025",
+      "epoch": 199,
+      "steps": 39000,
+      "all_model_tensors_finite": true,
+      "backbone_batchnorm": [
+        {
+          "name": "bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer1.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer2.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer3.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.0.downsample.1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.1.bn1",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        },
+        {
+          "name": "layer4.1.bn2",
+          "batches": 39000,
+          "mean_abs_max": 0.0,
+          "var_min": 1.0,
+          "var_max": 1.0,
+          "mean_all_zero": true,
+          "var_all_one": true
+        }
+      ],
+      "modes": {
+        "saved_eval_statistics": {
+          "finite": true,
+          "effective_rank": 1.0003648946809192,
+          "mean_feature_std": 2.3670659616420453e-13,
+          "mean_feature_norm": 0.00720967398956418,
+          "max_abs": 0.005564545746892691,
+          "saved_online_probe_accuracy_on_this_training_sample": 0.015625
+        },
+        "batch_statistics_diagnostic": {
+          "finite": true,
+          "effective_rank": 293.17197615822886,
+          "mean_feature_std": 0.008582106791436672,
+          "mean_feature_norm": 0.23478221893310547,
+          "max_abs": 0.2190520167350769,
+          "saved_online_probe_accuracy_on_this_training_sample": 0.41015625
+        }
+      },
+      "diagnostic_seconds": 4.210734128952026
+    }
+  ]
+}

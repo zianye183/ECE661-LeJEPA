@@ -384,3 +384,47 @@ supported in-place extension command found; removing our timer cannot override
 that service expiry. The current completion estimate remains before it.
 
 See the [shutdown-policy audit](simsiam-tpu-shutdown-policy-2026-12-05.json).
+
+### Completed sweep and frozen-evaluation defect, December 5
+
+All nine candidates completed 200 epochs / 39,000 steps and produced validation
+records. The coordinator had exited by 03:08:25 EST; the guard released the TPU
+and the broker recorded its end at 03:09:56 EST. Reported host cost was $15.03,
+or $16.4646 including earlier attempts. Average training time was 48.07 minutes
+per candidate. All nine final checkpoints remain in persistent group storage.
+
+**Withhold hyperparameter selection from the raw ranking.** The highest recorded
+frozen validation score was 8.78% at LR 0.03 / WD 0.00025; the remaining eight
+were 1.00–1.48%. But all three inspected checkpoints (that raw winner, the branch
+baseline, and LR 0.12 / WD 0.00025) had exactly zero running means and unit running
+variances in every one of the 20 backbone BatchNorm layers, despite batch counters
+of 39,000. Parameters were finite. On a CPU diagnostic using 512 training images,
+the baseline's saved-statistics features were constant (effective rank 1.00);
+switching to batch statistics with unchanged weights gave rank 280.75. The
+high-LR / low-WD model similarly changed from about 1.00 to 293.17. These are
+diagnostic sample ranks, not corrected validation scores. The runtime or
+checkpointing operation responsible for the missing statistics is not isolated.
+
+The earlier finite-output, checkpoint and resume smoke checks missed this
+BatchNorm-state defect. The raw frozen scores do not establish training collapse
+or a reliable LR/WD winner. The next step is to validate BatchNorm state updates
+and persistence, then test training-only recalibration and repeat fixed frozen
+evaluation. No recalibration, corrected full evaluation, or new TPU training was
+performed during this results review. Do not replace evaluation with batch
+statistics computed across held-out/test images.
+
+The table follows the reference's LR × WD grouping and blue score shading, but
+labels the actual evaluation: 45k fit / 5k held-out training images. This sweep
+did not produce the reference's 1%, 10%, and 100% test-set probes. The online
+probe column is explicitly a final-epoch training monitor.
+
+- [Table PNG](simsiam-tpu-results-2026-12-05/simsiam_sgd_tpu_sweep.png)
+- [Table SVG](simsiam-tpu-results-2026-12-05/simsiam_sgd_tpu_sweep.svg)
+- [Full summary and copyable table](simsiam-tpu-results-2026-12-05/index.html)
+- [Raw validation records, logs and diagnostic evidence](../results/simsiam_sgd_tpu_v1/)
+
+The table is reproducible with `scripts/render_simsiam_tpu_table.py`. Retrieval
+verified cloud-object sizes and MD5 hashes; local checks verified all nine configs,
+the common validation split hash, finite 200-epoch logs, and final step counts.
+The original ranking JSON is preserved verbatim; `provenance.json` records why its
+selected candidate must not be treated as an approved hyperparameter choice.
