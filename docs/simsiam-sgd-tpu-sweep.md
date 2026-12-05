@@ -171,10 +171,11 @@ See the [flex retry log](simsiam-tpu-flex-retries-2026-12-04.json).
 
 David subsequently requested all-zone one-chip flex checks, with at most two
 requests open concurrently, repeated hourly for five hours. The bounded local
-monitor started at **18:16:42 EST on December 4**. It schedules six rounds:
+monitor started at **18:16:42 EST on December 4**. It originally scheduled six rounds:
 the immediate check and retries at 19:16, 20:16, 21:16, 22:16 and 23:16 EST.
 The last round can take another 15–25 minutes to finish its zone checks and
-cleanup. These are scheduled checks, not completed allocation results.
+cleanup. Only the first round ran; the capacity-success stop condition skipped
+all later rounds, as detailed below.
 
 Each round tries `us-east5-a`, `us-east5-b`, `us-central1-b`, `europe-west4-a`
 and `southamerica-west1-a`. A host counts as usable only after an SSH check
@@ -211,6 +212,20 @@ cost and active IDs; `events.jsonl` and `monitor.log` record transitions.
 Create an empty `STOP` file in that directory to cancel this monitor's active
 requests and stop future rounds. A shared lock prevents a second monitor from
 running concurrently; never restart into an existing status directory blindly.
+
+Latest verified outcome (20:21 EST, December 4): all five zones were attempted
+in round one. `europe-west4-a` became SSH-accessible at 18:26 EST. The other
+four attempts failed or were cancelled without usable access. The monitor
+stopped at 18:28 after finding that host; it did not run the later hourly rounds.
+The Europe session ended at 19:14 EST. The broker reports no termination reason,
+so idle cleanup is plausible but not confirmed. No TPU smoke test or training
+ran: the availability monitor had no automatic setup/training handoff.
+
+The successful allocation incurred $1.1025 in reported usage; cumulative task
+usage is $1.4346. There are no active or pending sessions and no monitor remains
+scheduled. The original `status.json` preserves the monitor's exit snapshot;
+`live-status.json` records the subsequent broker verification and closure.
+See the [updated allocation audit](simsiam-tpu-flex-retries-2026-12-04.json).
 
 References: [course service](https://ece661-26fa-tpu.github.io/#/docs/tpu),
 [TorchTPU visibility API](https://torchtpu.readthedocs.io/en/latest/api_reference/).

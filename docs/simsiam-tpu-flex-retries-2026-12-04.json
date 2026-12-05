@@ -61,6 +61,70 @@
           "reported_cost_usd": 0.0
         }
       ]
+    },
+    {
+      "checked_at_utc": "2026-12-05T01:21:35.719505+00:00",
+      "monitor_state": "stopped_after_capacity_found",
+      "training_started": false,
+      "rounds_completed": 1,
+      "later_rounds_ran": false,
+      "active_requests_remaining": 0,
+      "additional_reported_cost_usd": 1.1025,
+      "cumulative_task_reported_cost_usd": 1.4346,
+      "shape": "v6e-1",
+      "provisioning": "FLEX_START",
+      "requested_hours_per_host": 4,
+      "pending_cutoff_seconds": 300,
+      "maximum_concurrency": 2,
+      "outcome": "one_ssh_verified_host_later_ended_without_training",
+      "ssh_verified_at_utc": "2026-12-04T23:26:27.955662+00:00",
+      "attempts": [
+        {
+          "zone": "us-east5-a",
+          "requested_at_utc": "2026-12-04T23:16:42.780847+00:00",
+          "cancellation_requested_at_utc": "2026-12-04T23:21:48.591577+00:00",
+          "provider_final_state": "ended",
+          "ended_at": "2026-12-04T23:22:56.157755+00:00",
+          "ssh_verified": false,
+          "reported_cost_usd": 0.0
+        },
+        {
+          "zone": "us-east5-b",
+          "requested_at_utc": "2026-12-04T23:16:48.471003+00:00",
+          "cancellation_requested_at_utc": "2026-12-04T23:21:48.595524+00:00",
+          "provider_final_state": "ended",
+          "ended_at": "2026-12-04T23:22:56.157755+00:00",
+          "ssh_verified": false,
+          "reported_cost_usd": 0.0
+        },
+        {
+          "zone": "us-central1-b",
+          "requested_at_utc": "2026-12-04T23:23:00.804019+00:00",
+          "cancellation_requested_at_utc": null,
+          "provider_final_state": "failed",
+          "ended_at": null,
+          "ssh_verified": false,
+          "reported_cost_usd": 0.0
+        },
+        {
+          "zone": "europe-west4-a",
+          "requested_at_utc": "2026-12-04T23:23:06.288627+00:00",
+          "cancellation_requested_at_utc": null,
+          "provider_final_state": "ended",
+          "ended_at": "2026-12-05T00:14:56.168977+00:00",
+          "ssh_verified": true,
+          "reported_cost_usd": 1.1025
+        },
+        {
+          "zone": "southamerica-west1-a",
+          "requested_at_utc": "2026-12-04T23:23:11.994539+00:00",
+          "cancellation_requested_at_utc": "2026-12-04T23:28:12.147127+00:00",
+          "provider_final_state": "failed",
+          "ended_at": "2026-12-04T23:28:56.158999+00:00",
+          "ssh_verified": false,
+          "reported_cost_usd": 0.0
+        }
+      ]
     }
   ]
 }
